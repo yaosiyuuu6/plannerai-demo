@@ -4192,8 +4192,7 @@
     .conversation-mention-title { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
     .conversation-mention-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .conversation-mention-scope { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8c8c8c; font-size: 12px; text-align: right; }
-    .conversation-mention-selected, .conversation-mention-count { flex: none; color: #8c8c8c; font-size: 11px; }
-    .conversation-mention-count { margin-left: auto; font-weight: 400; }
+    .conversation-mention-selected { flex: none; color: #8c8c8c; font-size: 11px; }
     .conversation-mention-row[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
     .mention-pop .mention-more-row {
       height: 36px;
@@ -5178,8 +5177,8 @@
     .project-conversation-title-line { min-width: 0; display: flex; align-items: center; gap: 8px; }
     .project-conversation-title-line .project-conversation-name { flex: 0 1 auto; }
     .project-conversation-sources { display: inline-flex; align-items: center; gap: 6px; flex: none; }
-    .project-conversation-task-badge { gap: 4px; }
-    .project-conversation-task-badge .icon { width: 12px; height: 12px; stroke-width: 1.55; }
+    .project-conversation-task-badge { display: inline-flex; align-items: center; color: #748094; }
+    .project-conversation-task-badge .icon { width: 16px; height: 16px; stroke-width: 1.55; }
     .project-conversation-name { min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #262626; font-size: 14px; font-weight: 600; }
     .project-conversation-meta { display: block; color: #8c8c8c; font-size: 12px; line-height: 1.4; }
     .project-conversation-row > .project-conversation-meta { white-space: nowrap; }
@@ -14310,7 +14309,7 @@
       const items = groups.flatMap(group => group.items);
       const scopeGroup = mentionResultScope ? groups[0] : null;
       document.getElementById('mentionScopeHeader').hidden = !mentionResultScope;
-      document.getElementById('mentionScopeTitle').textContent = `${scopeGroup?.label || mentionResultScopeLabel}${mentionResultScope === 'conversation' ? ` · ${referencedConversationIds().length}/5` : ''}`;
+      document.getElementById('mentionScopeTitle').textContent = scopeGroup?.label || mentionResultScopeLabel;
       updateMentionPanelNaturalHeight(items.length, mentionResultScope ? 0 : groups.length);
       if (suggestPop.classList.contains('open')) requestAnimationFrame(updateSuggestPanelMetrics);
       activeMentionIndex = Math.min(activeMentionIndex, Math.max(items.length - 1, 0));
@@ -14320,7 +14319,7 @@
       }
       let index = 0;
       mentionRows.innerHTML = groups.map(group => `<div class="mention-group" role="group" aria-label="${escapeHtml(group.label)}">
-        ${mentionResultScope ? '' : `<div class="mention-group-title" role="presentation">${escapeHtml(group.label)}${group.type === 'conversation' ? `<span class="conversation-mention-count">${referencedConversationIds().length}/5</span>` : ''}</div>`}
+        ${mentionResultScope ? '' : `<div class="mention-group-title" role="presentation">${escapeHtml(group.label)}</div>`}
         ${group.items.map(result => renderMentionResult(result, index++)).join('')}
       </div>`).join('');
       updateActiveMentionRow({ scrollIntoView: true });
@@ -14999,7 +14998,7 @@
 
     function renderConversationSourceBadges(row) {
       const source = conversationSourceFlags(row);
-      return `${source.normal ? '<span class="history-vanish-badge" aria-label="普通对话">普通对话</span>' : ''}${source.vanish ? '<span class="history-vanish-badge" aria-label="Vanish 来源对话">Vanish</span>' : ''}${source.automation ? '<span class="history-vanish-badge project-conversation-task-badge" aria-label="由定时任务创建" title="由定时任务创建"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>定时任务</span>' : ''}`;
+      return `${source.normal ? '<span class="history-vanish-badge" aria-label="普通对话">普通对话</span>' : ''}${source.vanish ? '<span class="history-vanish-badge" aria-label="Vanish 来源对话">Vanish</span>' : ''}${source.automation ? '<span class="project-conversation-task-badge" role="img" aria-label="由定时任务创建" title="由定时任务创建"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>' : ''}`;
     }
 
     function setProjectConversationFilter(source) {
