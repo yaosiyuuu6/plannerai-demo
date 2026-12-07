@@ -8983,6 +8983,7 @@
     const SHARE_VALIDITY_MS = 30 * 24 * 60 * 60 * 1000;
     historyList.querySelectorAll('.history-row').forEach((row, index) => {
       row.dataset.historyOrder = String(Date.now() + (row.dataset.historyState === 'seatable-connect' ? 1000 : -index * 1000));
+      row.dataset.endedAt = String(Date.parse('2026-12-07T10:00:00+08:00') - index * 60000);
       if (!row.dataset.conversationId) row.dataset.conversationId = `conv-demo-${String(index + 1).padStart(3, '0')}`;
       row.insertAdjacentHTML('afterbegin', '<svg class="history-pin-indicator" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14"/><path d="M6 3h12l-2 6v4l2 2H6l2-2V9Z"/></svg>');
       row.querySelector('.history-more')?.insertAdjacentHTML('beforebegin', '<span class="history-input-badge" hidden>待输入</span>');
@@ -13961,11 +13962,38 @@
     }
 
     function conversationMentionResults(query) {
-      return referencableConversationRows().map(row => {
+      const recentOnly = !query && isBareConversationMention();
+      const rows = referencableConversationRows();
+      if (recentOnly) rows.sort((a, b) => conversationEndedAt(b) - conversationEndedAt(a));
+      const results = rows.map(row => {
         const title = row.querySelector('.history-title')?.textContent.trim() || '未命名对话';
         const scope = projects.find(project => project.id === row.dataset.projectId)?.name || '对话';
         return { type: 'conversation', value: title, scope, metadata: { id: row.dataset.conversationId, displayText: title, path: scope } };
       }).filter(result => mentionMatches(query, result.value, result.scope));
+      return recentOnly ? results.slice(0, 5) : results;
+    }
+
+    function isBareConversationMention() {
+      return activePromptInput.textContent.replaceAll('\u200b', '').trim() === '@' && referencedConversationIds().length === 0;
+    }
+
+    function conversationEndedAt(row) {
+      const timestamp = value => {
+        const numeric = Number(value);
+        const parsed = Number.isFinite(numeric) && numeric > 0 ? numeric : Date.parse(value);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+      };
+      const chat = workbenchAgentChats.get(row.dataset.conversationId);
+      if (chat) {
+        const completed = Math.max(timestamp(chat.completedAt), ...chat.turns.filter(turn => turn.role === 'assistant').map(turn => timestamp(turn.completedAt || turn.sentAt)));
+        if (completed) return completed;
+      }
+      const session = vanishConversationPreviews[row.dataset.vanishKind];
+      if (session) {
+        const completed = Math.max(0, ...vanishConversationMessages(session).filter(message => message.direction === 'outbound').map(message => timestamp(message.sentAt)));
+        if (completed) return completed;
+      }
+      return timestamp(row.dataset.endedAt);
     }
 
     function captureConversationReferences(input = composerInput) {
@@ -14060,7 +14088,7 @@
       if (!query) {
         const recent = [];
         if (projectItems.length) recent.push({ type: 'project-asset', label: '项目资产', items: projectItems });
-        if (conversationItems.length) recent.push({ type: 'conversation', label: '已有对话', items: conversationItems });
+        if (conversationItems.length) recent.push({ type: 'conversation', label: '已有对话', items: conversationItems, hideMore: isBareConversationMention() });
         return recent;
       }
 
@@ -14102,7 +14130,7 @@
       if (mentionResultScope) return groups.filter(group => group.type === mentionResultScope);
       return groups.map(group => ({
         ...group,
-        items: group.type !== 'project-asset' && group.items.length > mentionGroupPreviewLimit
+        items: !group.hideMore && group.type !== 'project-asset' && group.items.length > mentionGroupPreviewLimit
           ? [...group.items.slice(0, mentionGroupPreviewLimit), {
             type: 'mention-more', groupType: group.type, label: group.label, total: group.items.length
           }]
@@ -14590,7 +14618,9 @@
       renderWorkbenchAgentChat(chat); updateConversationActions(); saveWorkbenchAgentChats();
       setTimeout(() => {
         if (chat.runId !== runId || !chat.running) return;
-        chat.turns.push({ role: 'assistant', text: answer, agent: sender, model: agent.model });
+        chat.completedAt = Date.now();
+        row.dataset.endedAt = String(chat.completedAt);
+        chat.turns.push({ role: 'assistant', text: answer, agent: sender, model: agent.model, completedAt: chat.completedAt });
         chat.running = false; delete chat.runId;
         saveWorkbenchAgentChats();
         if (currentConversationId === chat.conversationId && !sharedSnapshotMode) {
@@ -14642,6 +14672,7 @@
       const agent = workbenchAgentSnapshot(VANISH_DEFAULT_AGENT_ID);
       for (const [index, preview] of projectConversationPreviews.entries()) {
         if (!projects.some(project => project.id === preview.projectId)) continue;
+        const completedAt = Date.parse('2026-12-07T09:30:04+08:00') - index * 60000;
         let row = [...historyList.querySelectorAll('.history-row')].find(item => item.dataset.conversationId === preview.id);
         if (!row) {
           row = document.createElement('div');
@@ -14650,6 +14681,7 @@
           row.innerHTML = `<svg class="history-pin-indicator" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M6 3h12l-2 6v4l2 2H6l2-2V9Z"/></svg><span class="history-title" role="button" tabindex="0">${escapeHtml(preview.title)}</span><span class="history-input-badge" hidden>待输入</span><button class="history-more" type="button" aria-label="${escapeHtml(preview.title)}的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>`;
           historyList.append(row);
         }
+        if (!(Number(row.dataset.endedAt) > 0)) row.dataset.endedAt = String(completedAt);
         if (preview.source === 'vanish') {
           Object.assign(row.dataset, { agentConversation: 'true', vanishKind: preview.kind, vanishConversationId: preview.id });
           if (!row.querySelector('.history-vanish-source')) row.querySelector('.history-more').insertAdjacentHTML('beforebegin', '<span class="history-vanish-source" role="img" aria-label="由 Vanish 智员创建"><span class="history-vanish-badge">Vanish</span></span>');
@@ -14657,8 +14689,8 @@
             agentBotId: `demo-project-bot-${preview.projectId}`, groupName: preview.title,
             conversation: { type: 'GROUP', conversationId: preview.id, groupId: `demo-${preview.projectId}` },
             messages: [
-              { messageId: `${preview.id}-user`, direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-12-07T09:30:00+08:00', content: preview.prompt },
-              { messageId: `${preview.id}-assistant`, direction: 'outbound', sender: { agentBotId: `demo-project-bot-${preview.projectId}`, displayName: '数据部助手' }, sentAt: '2026-12-07T09:30:04+08:00', durationSeconds: 4, runSteps: ['理解群聊需求', '整理项目讨论要点'], content: preview.reply }
+              { messageId: `${preview.id}-user`, direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: new Date(completedAt - 4000).toISOString(), content: preview.prompt },
+              { messageId: `${preview.id}-assistant`, direction: 'outbound', sender: { agentBotId: `demo-project-bot-${preview.projectId}`, displayName: '数据部助手' }, sentAt: new Date(completedAt).toISOString(), durationSeconds: 4, runSteps: ['理解群聊需求', '整理项目讨论要点'], content: preview.reply }
             ]
           };
         } else {
@@ -14667,7 +14699,7 @@
             if (!row.querySelector('.history-automation-clock')) row.querySelector('.history-more').insertAdjacentHTML('beforebegin', '<span class="history-automation-clock" role="img" aria-label="由定时任务创建" title="由定时任务创建"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>');
           }
           if (!workbenchAgentChats.has(preview.id)) workbenchAgentChats.set(preview.id, {
-            conversationId: preview.id, activeAgentId: VANISH_DEFAULT_AGENT_ID, projectId: row.dataset.projectId || '', title: row.querySelector('.history-title').textContent.trim(), draft: '', running: false,
+            conversationId: preview.id, activeAgentId: VANISH_DEFAULT_AGENT_ID, projectId: row.dataset.projectId || '', title: row.querySelector('.history-title').textContent.trim(), draft: '', running: false, completedAt,
             turns: [{ role: 'user', text: preview.prompt }, { role: 'assistant', text: preview.reply, agent }]
           });
         }
@@ -14682,7 +14714,7 @@
         if (!item || typeof item.conversationId !== 'string' || !item.conversationId.startsWith('conv-') || !Array.isArray(item.turns)) continue;
         if (item.projectId && !projects.some(project => project.id === item.projectId)) continue;
         const turns = item.turns.filter(turn => turn && ['user', 'assistant', 'switch'].includes(turn.role) && typeof turn.text === 'string' && (turn.role !== 'assistant' || typeof turn.agent?.id === 'string' && typeof turn.agent?.name === 'string')).slice(-150);
-        const chat = { conversationId: item.conversationId, activeAgentId: typeof item.activeAgentId === 'string' ? item.activeAgentId : VANISH_DEFAULT_AGENT_ID, projectId: item.projectId || '', title: typeof item.title === 'string' ? item.title.slice(0, 80) : 'Agent 对话', draft: typeof item.draft === 'string' ? item.draft : '', model: ['GPT Luna', 'GLM-5.3 Flash'].includes(item.model) ? item.model : '', turns, running: false };
+        const chat = { conversationId: item.conversationId, activeAgentId: typeof item.activeAgentId === 'string' ? item.activeAgentId : VANISH_DEFAULT_AGENT_ID, projectId: item.projectId || '', title: typeof item.title === 'string' ? item.title.slice(0, 80) : 'Agent 对话', draft: typeof item.draft === 'string' ? item.draft : '', model: ['GPT Luna', 'GLM-5.3 Flash'].includes(item.model) ? item.model : '', turns, running: false, completedAt: Number(item.completedAt) || 0 };
         if (item.running) chat.turns.push({ role: 'switch', text: '上一轮执行已因页面刷新中断，可重新发送消息' });
         workbenchAgentChats.set(chat.conversationId, chat);
         let row = [...historyList.querySelectorAll('.history-row')].find(node => node.dataset.conversationId === chat.conversationId);
