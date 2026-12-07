@@ -4188,6 +4188,13 @@
     }
     .mention-pop .suggest-row:hover,
     .mention-pop .suggest-row.active { background: var(--primary-bg); }
+    .mention-pop .conversation-mention-row { grid-template-columns: 18px minmax(0, 1fr) minmax(44px, auto); }
+    .conversation-mention-title { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .conversation-mention-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .conversation-mention-scope { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8c8c8c; font-size: 12px; text-align: right; }
+    .conversation-mention-selected, .conversation-mention-count { flex: none; color: #8c8c8c; font-size: 11px; }
+    .conversation-mention-count { margin-left: auto; font-weight: 400; }
+    .conversation-mention-row[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
     .mention-pop .mention-more-row {
       height: 36px;
       margin: 3px 0 6px;
@@ -4309,6 +4316,8 @@
     .inline-reference[data-ref-type="qa"] > .icon { color: #8b5cf6; }
     .composer-reference:hover,
     .composer-reference.selected { background: #e6f4ff; }
+    .composer-reference[data-ref-type="conversation"] > span,
+    .inline-reference[data-ref-type="conversation"] > span,
     .composer-reference[data-ref-type="qa"] > span,
     .inline-reference[data-ref-type="qa"] > span {
       display: inline-block;
@@ -9102,6 +9111,7 @@
     ]);
 
     const icons = {
+      conversation: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg>',
       doc: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
       pdf: '<svg class="icon mention-pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v4"/><path d="M5 18h1.5a1.5 1.5 0 0 0 0-3H5v6"/><path d="M17 18h2"/><path d="M20 15h-3v6"/><path d="M11 15v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1"/></svg>',
       text: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></svg>',
@@ -12405,6 +12415,7 @@
     }
 
     function automationDraft() {
+      if (!validateConversationReferences(automationInstruction)) return null;
       const name = automationName.value.trim();
       const instruction = automationInstruction.textContent.trim();
       if (!name) { showToast('请输入定时任务名称'); automationName.focus(); return null; }
@@ -13919,6 +13930,71 @@
     }
 
     let activePromptInput = composerInput;
+    const CONVERSATION_REFERENCE_LIMIT = 5;
+
+    function referencableConversationRows() {
+      const seen = new Set();
+      return orderedConversationRows([...historyList.querySelectorAll('.history-row')].filter(row => {
+        const id = row.dataset.conversationId;
+        if (!id || id === currentConversationId || row.dataset.historyState === 'empty' || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      }));
+    }
+
+    function referencedConversationIds(input = activePromptInput) {
+      return [...new Set([...input.querySelectorAll('.composer-reference[data-ref-type="conversation"]')].map(reference => reference.dataset.refId).filter(Boolean))];
+    }
+
+    function conversationReferenceError(id, input = activePromptInput) {
+      if (!id || !referencableConversationRows().some(row => row.dataset.conversationId === id)) return '该对话已删除或不可引用';
+      const selected = referencedConversationIds(input);
+      if (selected.includes(id)) return '已引用';
+      return selected.length >= CONVERSATION_REFERENCE_LIMIT ? '最多引用 5 个对话' : '';
+    }
+
+    function validateConversationReferences(input) {
+      const ids = referencedConversationIds(input);
+      if (ids.length > CONVERSATION_REFERENCE_LIMIT) { showToast('每次最多引用 5 个对话'); input.focus(); return false; }
+      const available = new Set(referencableConversationRows().map(row => row.dataset.conversationId));
+      if (ids.some(id => !available.has(id))) { showToast('引用的对话已删除或不可访问，请移除后重试'); input.focus(); return false; }
+      return true;
+    }
+
+    function conversationMentionResults(query) {
+      return referencableConversationRows().map(row => {
+        const title = row.querySelector('.history-title')?.textContent.trim() || '未命名对话';
+        const scope = projects.find(project => project.id === row.dataset.projectId)?.name || '对话';
+        return { type: 'conversation', value: title, scope, metadata: { id: row.dataset.conversationId, displayText: title, path: scope } };
+      }).filter(result => mentionMatches(query, result.value, result.scope));
+    }
+
+    function captureConversationReferences(input = composerInput) {
+      return referencedConversationIds(input).map(id => {
+        const row = referencableConversationRows().find(item => item.dataset.conversationId === id);
+        const chat = workbenchAgentChats.get(id);
+        const session = vanishConversationPreviews[row?.dataset.vanishKind];
+        const lastAnswer = chat?.turns.filter(turn => turn.role === 'assistant').at(-1)?.text
+          || (session ? vanishConversationMessages(session).filter(message => message.direction === 'outbound').at(-1)?.content : '');
+        return { id, title: row?.querySelector('.history-title')?.textContent.trim() || '未命名对话', excerpt: String(lastAnswer || '').slice(0, 1200) };
+      });
+    }
+
+    function renderPromptParts(parts) {
+      return parts.map(part => part.type === 'reference'
+        ? renderComposerNode(createComposerReference(part.refType, part.value, part.metadata))
+        : linkifyText(String(part.text || '')).replaceAll('\n', '<br>')).join('');
+    }
+
+    function conversationReferenceReply(references, text) {
+      return `本轮已引用 ${references.length} 个对话：\n\n${references.map((reference, index) => `${index + 1}. 「${reference.title}」\n${reference.excerpt ? reference.excerpt.slice(0, 240) : '已保留对话引用；该历史示例暂未提供可读取的正文。'}`).join('\n\n')}\n\n本轮要求：${text}\n\n以上引用保持各自的来源，后续可继续补充问题或指定需要比较的内容。`;
+    }
+
+    function openReferencedConversation(id) {
+      const row = [...historyList.querySelectorAll('.history-row')].find(item => item.dataset.conversationId === id);
+      if (!row) { showToast('该对话已删除或不可访问'); return; }
+      openHistoryRow(row);
+    }
     function saveMentionTriggerRange() {
       const selection = window.getSelection();
       if (!selection || !selection.rangeCount) return;
@@ -13966,6 +14042,7 @@
 
     function mentionResultGroups() {
       const query = currentMentionQuery.trim().toLocaleLowerCase();
+      const conversationItems = conversationMentionResults(query);
       const projectId = activePromptInput === projectInstructionEditor ? currentProjectDetailId : activePromptInput === automationInstruction ? automationLocation.value : currentConversationProjectId();
       const projectItems = projectId
         ? projectAssetItems(projectId)
@@ -13982,7 +14059,10 @@
         : [];
 
       if (!query) {
-        return projectItems.length ? [{ type: 'project-asset', label: '项目资产', items: projectItems }] : [];
+        const recent = [];
+        if (projectItems.length) recent.push({ type: 'project-asset', label: '项目资产', items: projectItems });
+        if (conversationItems.length) recent.push({ type: 'conversation', label: '已有对话', items: conversationItems });
+        return recent;
       }
 
       const groups = [];
@@ -14006,6 +14086,7 @@
         .filter(item => item[0] === 'qa' && mentionMatches(query, item))
         .map(suggestionMentionResult);
       if (qaItems.length) groups.push({ type: 'qa', label: '人工问答', items: qaItems });
+      if (conversationItems.length) groups.push({ type: 'conversation', label: '已有对话', items: conversationItems });
       return groups;
     }
 
@@ -14177,6 +14258,10 @@
 
     function renderMentionResult(result, index) {
       const active = index === activeMentionIndex;
+      if (result.type === 'conversation') {
+        const reason = conversationReferenceError(result.metadata.id);
+        return `<div class="suggest-row conversation-mention-row${active ? ' active' : ''}" role="option" aria-selected="${active}" aria-disabled="${Boolean(reason)}" title="${escapeHtml(`${result.value} · ${result.scope}${reason ? ` · ${reason}` : ''}`)}" data-mention-index="${index}">${icons.conversation}<span class="conversation-mention-title"><span class="conversation-mention-label">${escapeHtml(result.value)}</span>${reason === '已引用' ? '<span class="conversation-mention-selected">已引用</span>' : ''}</span><span class="conversation-mention-scope">${escapeHtml(result.scope)}</span></div>`;
+      }
       if (result.type === 'mention-more') {
         return `<div class="suggest-row mention-more-row${active ? ' active' : ''}" role="option" aria-selected="${active}" aria-label="查看更多${escapeHtml(result.label)}，共 ${result.total} 项" data-mention-index="${index}"><span aria-hidden="true"></span><span>查看更多</span></div>`;
       }
@@ -14225,7 +14310,7 @@
       const items = groups.flatMap(group => group.items);
       const scopeGroup = mentionResultScope ? groups[0] : null;
       document.getElementById('mentionScopeHeader').hidden = !mentionResultScope;
-      document.getElementById('mentionScopeTitle').textContent = scopeGroup?.label || mentionResultScopeLabel;
+      document.getElementById('mentionScopeTitle').textContent = `${scopeGroup?.label || mentionResultScopeLabel}${mentionResultScope === 'conversation' ? ` · ${referencedConversationIds().length}/5` : ''}`;
       updateMentionPanelNaturalHeight(items.length, mentionResultScope ? 0 : groups.length);
       if (suggestPop.classList.contains('open')) requestAnimationFrame(updateSuggestPanelMetrics);
       activeMentionIndex = Math.min(activeMentionIndex, Math.max(items.length - 1, 0));
@@ -14235,7 +14320,7 @@
       }
       let index = 0;
       mentionRows.innerHTML = groups.map(group => `<div class="mention-group" role="group" aria-label="${escapeHtml(group.label)}">
-        ${mentionResultScope ? '' : `<div class="mention-group-title" role="presentation">${escapeHtml(group.label)}</div>`}
+        ${mentionResultScope ? '' : `<div class="mention-group-title" role="presentation">${escapeHtml(group.label)}${group.type === 'conversation' ? `<span class="conversation-mention-count">${referencedConversationIds().length}/5</span>` : ''}</div>`}
         ${group.items.map(result => renderMentionResult(result, index++)).join('')}
       </div>`).join('');
       updateActiveMentionRow({ scrollIntoView: true });
@@ -14263,11 +14348,16 @@
       const label = document.createElement('span');
       label.textContent = referenceDisplayText(value, metadata);
       if (type === 'qa') reference.title = label.textContent;
+      if (type === 'conversation') reference.title = `${label.textContent} · ${metadata?.path || '对话'}`;
       reference.append(label);
       return reference;
     }
 
     function insertMentionReference(type, value, trigger = '@', metadata = null) {
+      if (type === 'conversation') {
+        const error = conversationReferenceError(metadata?.id);
+        if (error) { showToast(error); return false; }
+      }
       const range = mentionTriggerRange?.cloneRange();
       activePromptInput.focus();
       if (!range) {
@@ -14445,7 +14535,7 @@
     }
     function renderWorkbenchAgentTurn(turn) {
       if (turn.role === 'switch') return `<div class="workbench-agent-switch">${escapeHtml(turn.text)}</div>`;
-      if (turn.role === 'user') return `<article class="workbench-agent-turn workbench-agent-user"><div class="bubble user">${escapeHtml(turn.text)}</div></article>`;
+      if (turn.role === 'user') return `<article class="workbench-agent-turn workbench-agent-user"><div class="bubble user">${turn.promptParts ? renderPromptParts(turn.promptParts) : escapeHtml(turn.text)}</div></article>`;
       return `<article class="workbench-agent-turn" data-answer-agent-id="${escapeHtml(turn.agent.id)}">${workbenchAgentAvatar(turn.agent)}<div class="workbench-agent-reply"><div class="workbench-agent-author">${escapeHtml(turn.agent.name)}</div><div class="workbench-agent-text">${escapeHtml(turn.text)}</div></div></article>`;
     }
     function renderWorkbenchAgentChat(chat) {
@@ -14460,6 +14550,8 @@
       requestAnimationFrame(() => { messages.scrollTop = messages.scrollHeight; });
     }
     function workbenchAgentDemoReply(chat, agent, text) {
+      const references = chat.turns.at(-1)?.conversationReferences || [];
+      if (references.length) return conversationReferenceReply(references, text);
       const previous = chat.turns.filter(turn => turn.role === 'user').at(-2);
       const priorAnswer = chat.turns.filter(turn => turn.role === 'assistant').at(-1);
       const project = projects.find(item => item.id === chat.projectId);
@@ -14486,7 +14578,8 @@
       row.dataset.historyState = 'agent-chat';
       chat.title = row.querySelector('.history-title')?.textContent.trim() || text.slice(0, 22);
       chat.projectId = row.dataset.projectId || '';
-      chat.turns.push({ role: 'user', text });
+      const hasConversationReferences = Boolean(composerInput.querySelector('.composer-reference[data-ref-type="conversation"]'));
+      chat.turns.push({ role: 'user', text, ...(hasConversationReferences ? { promptParts: serializeAutomationInstruction(composerInput), conversationReferences: captureConversationReferences() } : {}) });
       const answer = workbenchAgentDemoReply(chat, agent, text);
       // Freeze sender/configuration at send time; late results never change another conversation.
       const sender = { id: agent.id, name: agent.name };
@@ -16914,6 +17007,7 @@
       const reference = event.target.closest('.inline-reference');
       if (!reference) return;
       const type = reference.dataset.refType;
+      if (type === 'conversation') { openReferencedConversation(reference.dataset.refId); return; }
       if (type === 'qa') {
         setApplicationView('manual-qa');
         showToast(`已打开人工问答 ${reference.dataset.refValue}`);
@@ -17006,6 +17100,7 @@
 
     sendBtn.addEventListener('click', () => {
       if (sharedSnapshotMode) return;
+      if (!validateConversationReferences(composerInput)) return;
       const text = composerInput.textContent.trim();
       if (activeVanishConversationKind) { submitVanishWorkbenchMessage(text); return; }
       if (canSwitchWorkbenchAgent() && activeWorkbenchAgentChat()) { submitWorkbenchAgentMessage(text); return; }
@@ -17569,7 +17664,7 @@
       const sender = message.sender || {};
       const name = sender.displayName || sender.userCode || (outbound ? '数据部助手' : '未知发送人');
       const time = formatVanishMessageTime(message.sentAt);
-      const body = escapeHtml(message.content).replaceAll('\n', '<br>');
+      const body = !outbound && message.promptParts ? renderPromptParts(message.promptParts) : escapeHtml(message.content).replaceAll('\n', '<br>');
       const botId = String(sender.agentBotId || '').replace(/^workbench:/, '');
       const botProfile = { avatar: sender.avatar || vanishImProfiles.get(botId)?.profile?.avatar || '' };
       const avatar = outbound ? `<span class="vz-chat-agent-avatar">${renderVanishBotAvatar(botProfile, name)}</span>` : '';
@@ -17600,7 +17695,13 @@
       const session = vanishConversationPreviews[activeVanishConversationKind];
       if (!session) return;
       if (!text) { showToast('请输入内容'); composerInput.focus(); return; }
-      appendVanishWorkbenchExchange(session, text, document.querySelector('.user-name')?.textContent.trim() || '你');
+      const promptParts = composerInput.querySelector('.composer-reference[data-ref-type="conversation"]') ? serializeAutomationInstruction(composerInput) : null;
+      const references = promptParts ? captureConversationReferences() : [];
+      const exchange = appendVanishWorkbenchExchange(session, text, document.querySelector('.user-name')?.textContent.trim() || '你');
+      if (promptParts) {
+        Object.assign(exchange[0], { promptParts, conversationReferences: references });
+        exchange[1].content = conversationReferenceReply(references, text);
+      }
       const story = document.getElementById('vanishChatStory');
       story.innerHTML = vanishConversationMessages(session).map(renderVanishChatMessage).join('');
       composerInput.textContent = ''; closeOverlays(); composerInput.focus();
@@ -18407,6 +18508,7 @@
     projectInstructionSave.addEventListener('click', () => {
       const project = projects.find(item => item.id === currentProjectDetailId);
       if (!project) return;
+      if (!validateConversationReferences(projectInstructionEditor)) return;
       project.instruction = projectInstructionEditor.innerText;
       project.instructionNodes = serializeAutomationInstruction(projectInstructionEditor);
       projectInstructionState.textContent = '已保存';
