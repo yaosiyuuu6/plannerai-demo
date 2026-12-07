@@ -9994,17 +9994,13 @@
     }
 
     function renderVanishAgentList() {
-      const deleted = vanishAgents.filter(agent => agent.deletedAt).sort((a, b) => b.deletedAt - a.deletedAt)[0];
       return `<article class="automation-task-row agent-list-row system-agent-row">
           <div class="automation-task-open agent-list-open">
             <span class="automation-clock">${vzIcon('robot', true)}</span>
             <span class="automation-task-copy"><span class="automation-task-title">AI找源 Agent</span><span class="automation-task-schedule agent-list-description">查找指定数据源的记录，核对站点名称和来源地址。</span></span>
           </div>
           <span class="system-agent-tag">系统</span>
-        </article>
-        <div class="project-toolbar vz-list-toolbar"><div class="vz-list-heading"><h3>我的 Agent（${userVanishAgents().length}）</h3></div><div class="project-toolbar-actions">${renderCreationButton('agent')}</div></div>
-        ${deleted ? `<div class="agent-delete-recovery"><span>已删除 ${escapeHtml(deleted.name)}</span><button type="button" data-vz-action="restore-agent" data-vz-id="${escapeHtml(deleted.id)}">撤销删除</button></div>` : ''}
-        <div class="automation-task-list agent-list" id="vzAgentResults" aria-label="我的 Agent" aria-live="polite">${renderVanishAgentResults()}</div>`;
+        </article>`;
     }
 
     function renderVanishAgentResults() {
