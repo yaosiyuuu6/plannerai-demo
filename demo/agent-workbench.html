@@ -5137,6 +5137,11 @@
     .project-panel-heading h2 { margin: 0; color: #262626; font-size: 17px; }
     .project-panel-heading p { margin: 5px 0 0; color: #737373; font-size: 13px; line-height: 1.55; }
     .project-conversation-list { display: grid; gap: 8px; }
+    .project-conversation-filters { display: flex; gap: 4px; margin-bottom: 16px; }
+    .project-conversation-filters button { border: 0; border-radius: 6px; padding: 6px 12px; background: transparent; color: #737373; font: inherit; font-size: 12px; line-height: 20px; }
+    .project-conversation-filters button:hover { background: #fafafa; color: #262626; }
+    .project-conversation-filters button.active { background: #f2f2f2; color: #262626; font-weight: 500; }
+    .project-conversation-filters button:focus-visible { outline: 2px solid #91caff; outline-offset: 2px; }
     .project-conversation-row {
       min-height: 64px;
       border: 1px solid #e8e8e8;
@@ -5161,6 +5166,11 @@
     }
     .project-conversation-icon .icon { width: 18px; height: 18px; }
     .project-conversation-copy { min-width: 0; display: grid; align-content: center; gap: 4px; }
+    .project-conversation-title-line { min-width: 0; display: flex; align-items: center; gap: 8px; }
+    .project-conversation-title-line .project-conversation-name { flex: 0 1 auto; }
+    .project-conversation-sources { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+    .project-conversation-task-badge { gap: 4px; }
+    .project-conversation-task-badge .icon { width: 12px; height: 12px; stroke-width: 1.55; }
     .project-conversation-name { min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #262626; font-size: 14px; font-weight: 600; }
     .project-conversation-meta { display: block; color: #8c8c8c; font-size: 12px; line-height: 1.4; }
     .project-conversation-row > .project-conversation-meta { white-space: nowrap; }
@@ -6083,30 +6093,6 @@
       stroke-linejoin: round;
       flex: none;
     }
-    .history-agent-robot {
-      grid-column: 3;
-      grid-row: 1;
-      width: 28px;
-      height: 28px;
-      color: #748094;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .16s ease;
-    }
-    .history-agent-robot .robot-icon { width: 23px; height: 23px; stroke-width: 1.55; }
-    .history-row[data-agent-conversation="true"] .history-agent-robot {
-      display: inline-flex;
-      opacity: 1;
-    }
-    .history-row[data-agent-conversation="true"]:hover .history-agent-robot,
-    .history-row[data-agent-conversation="true"]:focus-within .history-agent-robot,
-    .history-row[data-agent-conversation="true"].menu-open .history-agent-robot { opacity: 0; }
-    @media (hover: none) {
-      .history-row[data-agent-conversation="true"] .history-agent-robot { opacity: 0; }
-    }
     @media (max-width: 840px) {
       .plugin-grid { grid-template-columns: 1fr; }
     }
@@ -6505,6 +6491,35 @@
     .vz-qr small { font-size: 11px; }
     .vz-qr.expired { color: #b54708; background: #fffaeb; }
     .vz-qr.success { color: #067647; background: #ecfdf3; }
+    .project-vz-authorization {
+      width: min(100%, 400px);
+      margin: 12px auto 32px;
+      padding: 26px 28px 24px;
+      border: 1px solid #e9e9e9;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .project-vz-auth-heading { margin-bottom: 22px; }
+    .project-vz-auth-heading h2 { margin: 0 0 6px; color: #262626; font-size: 16px; font-weight: 600; line-height: 1.5; }
+    .project-vz-auth-heading p { margin: 0; color: #8c8c8c; font-size: 12px; line-height: 1.6; }
+    .project-vz-authorization .vz-auth-tabs { display: flex; width: 100%; margin: 0; padding: 3px; gap: 3px; border: 0; border-radius: 7px; background: #f5f5f5; }
+    .project-vz-authorization .vz-auth-tab { flex: 1; min-width: 0; min-height: 32px; padding: 4px 10px; border-radius: 5px; font-size: 13px; line-height: 20px; cursor: pointer; }
+    .project-vz-authorization .vz-auth-tab[aria-selected="true"] { border-color: #e7e7e7; box-shadow: 0 1px 3px #0000000a; font-weight: 500; }
+    .project-vz-authorization .vz-qr-panel { padding-top: 24px; }
+    .project-vz-authorization .vz-qr { width: 176px; height: 176px; max-width: 100%; margin: 0 auto; border-color: #ececec; border-radius: 10px; background: #fafafa; }
+    .project-vz-authorization .vz-qr > .icon { width: 52px; height: 52px; stroke-width: 1.2; }
+    .project-vz-authorization .vz-qr-panel p { margin: 16px 0 0; color: #434343; font-size: 13px; line-height: 1.6; }
+    .project-vz-qr-note { display: block; margin-top: 6px; color: #8c8c8c; font-size: 12px; line-height: 1.6; }
+    .project-vz-token-form { margin-top: 24px; font-size: 13px; }
+    .project-vz-token-form .vz-field > span { font-size: 12px; font-weight: 500; }
+    .project-vz-token-form .vz-input { min-height: 38px; font-size: 13px; }
+    .project-vz-token-form .vz-dialog-status { min-height: 18px; margin: 6px 0; }
+    .project-vz-token-form .project-primary { width: 100%; justify-content: center; min-height: 36px; }
+    .project-vz-refresh { margin: 14px auto 0; font-size: 12px; }
+    .project-vz-connections { list-style: none; margin: 0; padding: 0; }
+    .project-vz-connections .vz-im-project-profile { grid-template-columns: minmax(0, 1fr) 44px 60px 100px; }
+    .project-vz-connections button:focus-visible { outline: 2px solid #91caff; outline-offset: 2px; }
+    .project-vz-authorization button:focus-visible { outline: 2px solid #91caff; outline-offset: 2px; }
     .vz-dialog-footer { padding: 12px 20px; background: #fafafa; border-top: 1px solid #ececec; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .vz-dialog-footer .vz-help { margin: 0 !important; }
     .vz-dialog-status { min-height: 20px; font-size: 12px; color: #b42318; margin-top: 8px; }
@@ -6537,18 +6552,20 @@
     .vz-plugin-agent-connection h4 { font-size: 14px; font-weight: 600; }
     .vz-plugin-agent-connection .vz-integration-footer { margin: 12px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
     .vz-im-list { margin: 12px 0 0; padding: 0; list-style: none; }
-    .vz-im-profile { display: grid; grid-template-columns: minmax(0, 1fr) 54px 72px 108px; align-items: center; gap: 16px; min-height: 60px; padding: 10px 0; }
+    .vz-im-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(56px, 120px) 44px 60px 100px; align-items: center; gap: 12px; min-height: 60px; padding: 10px 0; }
     .vz-bound-identity { display: flex; align-items: center; gap: 12px; color: #344054; font-size: 13px; }
     .vz-bound-identity strong { font-weight: 500; }
     .vz-bound-identity span { color: #737373; font-size: 12px; }
     .vz-im-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .vz-im-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex: none; overflow: hidden; border-radius: 8px; color: #5273a6; background: #edf3fb; }
+    .vz-im-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex: none; overflow: hidden; border-radius: 50%; color: #a3a3a3; background: #f2f2f2; }
     .vz-im-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .vz-im-avatar > span { display: grid; place-items: center; width: 100%; height: 100%; }
-    .vz-im-avatar .robot-icon { width: 23px; height: 23px; }
+    .vz-im-avatar > [hidden] { display: none; }
+    .vz-im-avatar .icon { width: 22px; height: 22px; stroke-width: 1.6; }
     .vz-im-profile-copy { min-width: 0; flex: 1; }
     .vz-im-name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .vz-im-default { flex: none; padding: 0 5px; border-radius: 4px; background: #f5f5f5; color: #8c8c8c; font-size: 11px; }
+    .vz-im-scope { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #737373; font-size: 12px; }
+    .vz-im-project-hint { margin: 14px 0 0; color: #8c8c8c; font-size: 12px; line-height: 1.7; }
     .vz-im-bot-name { overflow: hidden; color: #8c8c8c; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
     .vz-im-name { display: block; overflow: hidden; color: #262626; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
     .vz-im-visibility { color: #4e5969; font-size: 12px; }
@@ -6618,21 +6635,87 @@
     .vz-chat-source[hidden], .vz-chat-story[hidden] { display: none !important; }
     #messages.vanish-chat-mode > :not(#vanishChatStory) { display: none; }
     #messages.vanish-chat-mode, .workspace.vanish-conversation-mode .composer-wrap { padding-inline: 60px; }
-    .vz-chat-story { width: min(100%, var(--conversation-width)); margin: 0 auto; display: grid; gap: 25px; }
+    .vz-chat-story { width: min(100%, var(--conversation-width)); margin: 0 auto; display: grid; gap: 28px; }
     .vz-chat-turn { min-width: 0; }
     .vz-chat-turn.outbound { position: relative; }
-    .vz-chat-reply-content { min-width: 0; }
     .vz-chat-author { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; color: #4e5969; font-size: 12px; }
     .vz-chat-author strong { font-weight: 500; }
     .vz-chat-meta { margin-top: 8px; color: #98a2b3; font-size: 11px; line-height: 1.6; }
     .vz-chat-turn.inbound .vz-chat-meta { text-align: right; }
-    .vz-chat-agent-avatar { display: block; position: absolute; left: -48px; top: 2px; width: 36px; height: 36px; border-radius: 50%; background: #fff; object-fit: contain; }
-    .vz-chat-turn.outbound .vz-chat-author { margin-bottom: 6px; color: #8c8c8c; line-height: 20px; }
-    .vz-chat-turn.outbound .vz-chat-meta { margin-top: 6px; color: #8c8c8c; text-align: left; }
+    .vz-chat-agent-avatar { display: grid; place-items: center; position: absolute; left: -48px; top: 2px; width: 36px; height: 36px; border-radius: 50%; }
+    .vz-chat-turn.outbound .vz-chat-author { margin: 0 0 6px; padding: 0; color: #8c8c8c; line-height: 20px; }
+    .vz-chat-run { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #f0f0f0; color: #737373; font-size: 12px; line-height: 20px; }
+    .vz-chat-run > summary { display: flex; align-items: center; gap: 7px; width: fit-content; list-style: none; cursor: pointer; }
+    .vz-chat-run > summary::-webkit-details-marker { display: none; }
+    .vz-chat-run > summary:focus-visible { outline: 2px solid #91caff; outline-offset: 3px; border-radius: 3px; }
+    .vz-chat-run-check { width: 14px; height: 14px; flex: none; }
+    .vz-chat-run-duration { color: #8c8c8c; font-size: 11px; }
+    .vz-chat-run-chevron { width: 6px; height: 6px; margin-left: 2px; border-right: 1.3px solid #8c8c8c; border-bottom: 1.3px solid #8c8c8c; transform: rotate(-45deg); }
+    .vz-chat-run[open] .vz-chat-run-chevron { transform: rotate(45deg); }
+    .vz-chat-run-steps { display: grid; gap: 4px; margin: 10px 0 0; padding-left: 20px; color: #8c8c8c; }
+    .vz-chat-turn.outbound .vz-chat-meta { margin-top: 16px; color: #8c8c8c; text-align: left; }
     .vz-chat-turn.inbound .vz-chat-author { justify-content: flex-end; }
     .vz-chat-turn .user-message { width: 100%; }
-    .vz-chat-turn.outbound .bubble.ai { width: fit-content; max-width: 100%; padding: 10px 14px 10px 0; border-radius: 12px; background: #fff; line-height: 1.7; }
+    .vz-chat-turn.outbound .bubble.ai { width: 100%; max-width: 100%; margin: 0; padding: 0; border-radius: 0; background: #fff; line-height: 1.8; }
     .workspace.vanish-conversation-mode #panelToggle { display: none; }
+    .plus-menu { overflow: visible; }
+    .agent-menu-chevron { margin-left: auto; }
+    #composerAgentMenuButton > .robot-icon { width: 18px; height: 18px; }
+    .composer-agent-picker { position: absolute; left: 292px; bottom: 54px; width: 320px; max-width: calc(100vw - 48px); padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 10px 30px #00000016; z-index: 52; }
+    .composer-agent-picker[hidden], .composer-agent-tab[hidden], .workbench-agent-story[hidden] { display: none !important; }
+    .composer-agent-search { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #f5f5f5; border-radius: 7px; }
+    .composer-agent-search input { min-width: 0; width: 100%; border: 0; background: transparent; outline: none; font: inherit; font-size: 13px; }
+    .composer-agent-search:focus-within { outline: 2px solid #91caff; outline-offset: 2px; }
+    .composer-agent-search button { width: 25px; height: 25px; border: 0; background: transparent; color: #737373; font-size: 20px; }
+    .composer-agent-options { max-height: 290px; overflow-y: auto; padding: 6px 0; }
+    .composer-agent-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-radius: 7px; background: #fff; color: #262626; text-align: left; }
+    .composer-agent-option:hover, .composer-agent-option:focus-visible, .composer-agent-option[aria-pressed="true"] { background: #f5f5f5; }
+    .workbench-agent-avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: #f3f4f6; color: #59667a; }
+    .workbench-agent-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+    .workbench-agent-avatar .robot-icon { width: 19px; height: 19px; }
+    .composer-agent-option-copy { min-width: 0; flex: 1; }
+    .composer-agent-option-copy strong { display: block; font-size: 13px; font-weight: 500; }
+    .composer-agent-option-copy small { display: block; margin-top: 2px; color: #737373; font-size: 11px; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .composer-agent-option .agent-selected { width: 16px; color: #595959; }
+    .composer-agent-empty { padding: 22px 10px; color: #737373; text-align: center; font-size: 13px; }
+    .composer-agent-manage { display: flex; align-items: center; gap: 9px; width: 100%; padding: 11px 8px 5px; border: 0; border-top: 1px solid var(--line); background: #fff; color: #595959; text-align: left; font-size: 13px; }
+    .composer-agent-tab { display: inline-flex; align-items: center; max-width: 220px; min-width: 0; gap: 2px; padding: 2px 4px 2px 3px; border-radius: 7px; background: #f5f5f5; color: #595959; }
+    .composer-agent-tab button { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 2px 4px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; }
+    .composer-agent-tab #composerAgentTabName > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .composer-agent-tab .workbench-agent-avatar { width: 22px; height: 22px; border-radius: 6px; }
+    .composer-agent-tab #composerAgentRemove { flex: none; width: 24px; height: 24px; justify-content: center; font-size: 18px; }
+    .composer-agent-tab button:hover { background: #e9e9e9; border-radius: 4px; }
+    .composer-left { min-width: 0; }
+    .composer-bar { height: auto; min-height: 36px; gap: 8px; flex-wrap: wrap; }
+    .composer-actions { margin-left: auto; }
+    #messages.workbench-agent-chat-mode > :not(#workbenchAgentStory) { display: none !important; }
+    .workbench-agent-story { display: flex; flex-direction: column; gap: 27px; width: min(100%, var(--conversation-width)); margin: 0 auto; }
+    .workbench-agent-turn { display: flex; gap: 11px; align-items: flex-start; }
+    .workbench-agent-reply { min-width: 0; flex: 1; }
+    .workbench-agent-author { margin-bottom: 7px; color: #737373; font-size: 12px; font-weight: 500; }
+    .workbench-agent-text { white-space: pre-wrap; overflow-wrap: anywhere; color: #262626; line-height: 1.85; font-size: 14px; }
+    .workbench-agent-user { justify-content: flex-end; }
+    .workbench-agent-user .bubble { max-width: 90%; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .workbench-agent-switch { display: flex; align-items: center; justify-content: center; gap: 7px; color: #8c8c8c; font-size: 12px; }
+    .workbench-agent-switch::before, .workbench-agent-switch::after { content: ''; width: 28px; height: 1px; background: #e8e8e8; }
+    .workbench-agent-thinking { color: #8c8c8c; font-size: 13px; }
+    .history-vanish-badge { display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 4px; background: #efefef; color: #737373; font-size: 10px; line-height: 18px; }
+    .history-row[data-agent-conversation="true"] { grid-template-columns: minmax(0, 1fr) auto 48px; }
+    .history-vanish-source { grid-column: 3; grid-row: 1; display: flex; justify-content: center; pointer-events: none; }
+    .history-row:hover .history-vanish-source, .history-row:focus-within .history-vanish-source { visibility: hidden; }
+    .vz-integration-content { margin: 14px 0 0 8px; padding-left: 18px; border-left: 2px solid #e8e8e8; }
+    .vz-integration-content .vz-integration-footer { margin-top: 0; }
+    .vz-integration-content .vz-bound-identity + .vz-integration-footer { margin-top: 12px; }
+    .vz-knowledge-source { margin-top: 18px; }
+    .vz-integration-content .vz-knowledge-source > .automation-label { color: #737373; font-size: 12px; font-weight: 500; }
+    .vz-knowledge-source select { width: 100%; margin-top: 8px; min-height: 36px; padding: 7px 9px; background: #fff; border: 1px solid #d9d9d9; border-radius: 6px; color: #262626; font: inherit; font-size: 13px; }
+    .vz-knowledge-source .vz-help { margin-top: 7px; }
+    .vz-im-knowledge-source { border-top: 0; margin-top: 5px; padding-top: 0; }
+    .vz-im-knowledge-source select { min-height: 29px; margin-top: 3px; padding: 4px 6px; font-size: 12px; }
+    .vz-legacy-source-note { margin-top: 8px; color: #ad6800; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 1000px) { .composer-agent-picker { left: 10px; bottom: 110px; } }
+    @media (max-width: 640px) { .composer-agent-tab { max-width: 175px; } .composer-agent-picker { width: min(320px, calc(100vw - 48px)); } }
+    @media (prefers-reduced-motion: reduce) { .composer-agent-picker, .composer-agent-tab { transition: none; } }
     .vz-chat-notice { display: flex; align-items: center; gap: 7px; width: min(100%, var(--conversation-width)); min-height: 24px; margin: 0 auto 7px; padding: 0 4px; color: #8c8c8c; font-size: 12px; line-height: 1.6; }
     .vz-chat-notice[hidden], .workspace.shared-mode .vz-chat-notice { display: none; }
     .vz-chat-notice > .icon { width: 14px; height: 14px; flex: none; }
@@ -6986,8 +7069,8 @@
             <div class="history-row active" data-history-state="artifact" role="button" tabindex="0"><span class="history-title">港股股权激励处理方案</span><button class="history-more" type="button" aria-label="港股股权激励处理方案的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
             <div class="history-row" data-history-state="manual-qa" role="button" tabindex="0"><span class="history-title">国财A股组规则确认</span><button class="history-more" type="button" aria-label="国财A股组规则确认的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
             <div class="history-row" data-history-state="daily-report" data-automation-conversation="true" role="button" tabindex="0"><span class="history-title">质检日报生成</span><span class="history-automation-clock" role="img" aria-label="由定时任务创建" title="由定时任务创建"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><button class="history-more" type="button" aria-label="质检日报生成的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
-            <div class="history-row" data-history-state="vanish-agent" data-vanish-kind="direct" data-vanish-conversation-id="conv-direct-zhang" data-conversation-id="vanish-agent-bot:bot-data-department:conv-direct-zhang" data-agent-conversation="true" role="button" tabindex="0"><span class="history-title">张三</span><span class="history-agent-robot" role="img" aria-label="由 Vanish 智员创建" title="由 Vanish 智员创建"><svg class="robot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span><button class="history-more" type="button" aria-label="张三的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
-            <div class="history-row" data-history-state="vanish-group" data-vanish-kind="group" data-vanish-conversation-id="conv-group-rd" data-conversation-id="vanish-agent-bot:bot-data-department:conv-group-rd" data-agent-conversation="true" role="button" tabindex="0"><span class="history-title">研发协作群</span><span class="history-agent-robot" role="img" aria-label="由 Vanish 智员创建" title="由 Vanish 智员创建"><svg class="robot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span><button class="history-more" type="button" aria-label="研发协作群的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
+            <div class="history-row" data-history-state="vanish-agent" data-vanish-kind="direct" data-vanish-conversation-id="conv-direct-zhang" data-conversation-id="vanish-agent-bot:bot-data-department:conv-direct-zhang" data-agent-conversation="true" role="button" tabindex="0"><span class="history-title">张三</span><span class="history-vanish-source" role="img" aria-label="由 Vanish 智员创建" title="由 Vanish 智员创建"><span class="history-vanish-badge">Vanish</span></span><button class="history-more" type="button" aria-label="张三的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
+            <div class="history-row" data-history-state="vanish-group" data-vanish-kind="group" data-vanish-conversation-id="conv-group-rd" data-conversation-id="vanish-agent-bot:bot-data-department:conv-group-rd" data-agent-conversation="true" role="button" tabindex="0"><span class="history-title">研发协作群</span><span class="history-vanish-source" role="img" aria-label="由 Vanish 智员创建" title="由 Vanish 智员创建"><span class="history-vanish-badge">Vanish</span></span><button class="history-more" type="button" aria-label="研发协作群的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
             <div class="history-row" data-history-state="financial-extraction" role="button" tabindex="0"><span class="history-title">财务数据抽取</span><button class="history-more" type="button" aria-label="财务数据抽取的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
             <div class="history-row" data-history-state="planning-summary" role="button" tabindex="0"><span class="history-title">规划文档总结</span><button class="history-more" type="button" aria-label="规划文档总结的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
             <div class="history-row" role="button" tabindex="0"><span class="history-title">业务流程优化建议</span><button class="history-more" type="button" aria-label="业务流程优化建议的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
@@ -7430,6 +7513,7 @@
             </div>
           </section>
           <section class="planning-story" id="planningStory" hidden aria-label="规划文档修改建议对话"></section>
+          <section class="workbench-agent-story" id="workbenchAgentStory" hidden aria-label="Agent 对话消息" aria-live="polite"></section>
           <section class="vz-chat-story" id="vanishChatStory" hidden aria-label="Vanish 会话消息"></section>
           <section class="creation-chat-story" id="creationChatStory" hidden aria-label="对话创建"></section>
           <section class="st-chat-story" id="seatableChatStory" hidden aria-label="SeaTable 连接对话"></section>
@@ -7474,10 +7558,17 @@
               <button class="project-detail-tab" type="button" role="tab" aria-selected="false" data-project-detail-tab="conversations">对话</button>
               <button class="project-detail-tab" type="button" role="tab" aria-selected="false" data-project-detail-tab="instructions">指令</button>
               <button class="project-detail-tab" type="button" role="tab" aria-selected="false" data-project-detail-tab="automations">定时任务</button>
+              <button class="project-detail-tab" type="button" role="tab" aria-selected="false" data-project-detail-tab="vanish">智员</button>
             </nav>
             <section class="project-detail-panel" data-project-panel="conversations" hidden>
               <div class="project-panel-heading">
                 <div><h2>项目对话</h2><p>置顶对话仍保留项目归属，并在此处完整展示。</p></div>
+              </div>
+              <div class="project-conversation-filters" role="group" aria-label="按对话来源筛选">
+                <button class="active" type="button" data-project-conversation-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-project-conversation-filter="normal" aria-pressed="false">普通对话</button>
+                <button type="button" data-project-conversation-filter="vanish" aria-pressed="false">Vanish</button>
+                <button type="button" data-project-conversation-filter="automation" aria-pressed="false">定时任务</button>
               </div>
               <div class="project-conversation-list" id="projectConversationList"></div>
             </section>
@@ -7514,7 +7605,7 @@
             </section>
             <section class="project-detail-panel" data-project-panel="instructions" hidden>
               <div class="project-panel-heading instruction-heading">
-                <div><h2>项目指令</h2><p>Agent.md 会自动应用于本项目内的所有对话；对话移出项目后不再生效。</p></div>
+                <div><h2>项目指令</h2><p>Agent.md 中的指令会自动应用于本项目内的所有对话，包括智员；对话移出项目后不再生效。</p></div>
                 <span class="instruction-state" id="projectInstructionState">已保存</span>
               </div>
               <label class="instruction-editor-label" for="projectInstructionEditor">Agent.md</label>
@@ -7534,6 +7625,7 @@
               </div>
               <div class="project-automation-list" id="projectAutomationList"></div>
             </section>
+            <section class="project-detail-panel" data-project-panel="vanish" id="projectVanishPanel" role="tabpanel" aria-label="项目智员连接" hidden></section>
           </div>
         </section>
 
@@ -7862,18 +7954,24 @@
               </div>
               <div class="skill-shell" id="skillShell">
                 <div class="suggest-head" id="suggestHead"></div>
-                <div id="suggestRows" role="listbox" aria-label="Skill 与 Agent"></div>
+                <div id="suggestRows" role="listbox" aria-label="Skill"></div>
               </div>
             </div>
             <div class="plus-menu" id="plusMenu">
               <button class="menu-row" data-upload><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>上传图片</button>
+              <button class="menu-row" id="composerAgentMenuButton" type="button" aria-haspopup="dialog" aria-controls="composerAgentPicker" aria-expanded="false"><svg class="robot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>Agent<svg class="icon agent-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               <button class="menu-row plan-row" id="planToggle"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h5"/><path d="M4 17h5"/><path d="m14 6 2 2 4-4"/><path d="M14 17h6"/><circle cx="6.5" cy="12" r="1.5"/></svg>Plan mode<span class="switch"></span></button>
             </div>
+            <div class="composer-agent-picker" id="composerAgentPicker" role="dialog" aria-label="选择 Agent" hidden>
+              <div class="composer-agent-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="composerAgentSearch" type="search" placeholder="搜索 Agent" aria-label="搜索 Agent" autocomplete="off"><button id="composerAgentPickerClose" type="button" aria-label="关闭 Agent 选择">×</button></div>
+              <div id="composerAgentOptions" class="composer-agent-options" role="group" aria-label="可用 Agent"></div>
+              <button id="composerAgentManage" class="composer-agent-manage" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>管理 Agent</button>
+            </div>
             <div class="launch-context" id="launchContext" hidden aria-label="已带入的上下文"></div>
-            <div class="composer-input" id="composerInput" contenteditable="true" data-placeholder="Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill 或 Agent"></div>
+            <div class="composer-input" id="composerInput" role="textbox" aria-label="输入消息" aria-multiline="true" contenteditable="true" data-placeholder="Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill，点击 + 选择 Agent"></div>
             <div class="composer-bar">
               <div class="composer-left">
-                <button class="round-btn" id="plusBtn" aria-label="打开附件菜单">＋</button>
+                <button class="round-btn" id="plusBtn" aria-label="打开添加菜单">＋</button>
                 <button class="human-btn" id="manualQaBtn" type="button" aria-label="创建人工问答">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13v4a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2Zm16 0v4a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2Z"/></svg>
                 </button>
@@ -7881,6 +7979,7 @@
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 1.6 1.6L9 5.2"/><path d="M13 7h7"/><circle cx="6" cy="17" r="2"/><path d="M13 17h7"/></svg>
                   Plan
                 </span>
+                <span class="composer-agent-tab" id="composerAgentTab" hidden><button type="button" id="composerAgentTabName" aria-label="更换 Agent"></button><button type="button" id="composerAgentRemove" aria-label="关闭 Agent，恢复数据部 Agent">×</button></span>
               </div>
               <div class="composer-actions">
                 <!-- 演示用量，接入服务后替换为当前会话的实际 Token 统计。 -->
@@ -8027,7 +8126,7 @@
           </header>
           <form class="automation-editor-form" id="automationForm" novalidate>
             <div class="automation-field"><label class="automation-label" for="automationName">名称 <b aria-hidden="true">*</b></label><input id="automationName" type="text" maxlength="60" placeholder="例如：每周质检报告" autocomplete="off" required></div>
-            <div class="automation-field"><div class="automation-label" id="automationInstructionLabel">指令 <b aria-hidden="true">*</b></div><div class="automation-prompt-box"><div class="automation-prompt-input" id="automationInstruction" role="textbox" aria-labelledby="automationInstructionLabel" aria-multiline="true" contenteditable="true" data-placeholder="描述 Agent 每次需要完成的工作；输入 @ 搜索并引用内容，输入 / 调用 Skill 或 Agent"></div><div class="automation-prompt-tools"><div class="automation-model-switch model-switch"><input id="automationModel" type="hidden" value="GLM-5.3 Flash"><input id="automationModelEffort" type="hidden" value="median"><button class="model-toggle" id="automationModelToggle" type="button" aria-haspopup="dialog" aria-controls="automationModelMenu" aria-expanded="false" aria-label="切换定时任务模型，当前 GLM-5.3 Flash，思考深度 Median"><span class="model-current-label"><span id="automationCurrentModel">GLM-5.3 Flash</span><span class="model-current-effort" id="automationCurrentEffort">Median</span></span><svg class="icon model-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></button><div class="model-menu automation-model-menu" id="automationModelMenu" role="dialog" aria-labelledby="automationModelMenuTitle" aria-hidden="true"><div class="model-menu-panel"><span class="model-menu-title" id="automationModelMenuTitle">选择模型</span><div role="group" aria-labelledby="automationModelMenuTitle"><div class="model-row"><button class="model-option automation-model-option" type="button" aria-pressed="false" data-automation-model="GPT Luna"><span class="model-name">GPT Luna</span><svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-expand automation-model-expand" type="button" aria-label="选择 GPT Luna 的思考深度" aria-haspopup="listbox" aria-controls="automationModelEffortMenu" aria-expanded="false" data-automation-model-expand="GPT Luna"><svg class="model-submenu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 5 5-5 5"/></svg></button></div><div class="model-row"><button class="model-option automation-model-option active" type="button" aria-pressed="true" data-automation-model="GLM-5.3 Flash"><span class="model-name">GLM-5.3 Flash</span><svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-expand automation-model-expand" type="button" aria-label="选择 GLM-5.3 Flash 的思考深度" aria-haspopup="listbox" aria-controls="automationModelEffortMenu" aria-expanded="false" data-automation-model-expand="GLM-5.3 Flash"><svg class="model-submenu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 5 5-5 5"/></svg></button></div></div></div><div class="model-effort-menu" id="automationModelEffortMenu" role="group" aria-labelledby="automationModelEffortTitle" aria-hidden="true"><div class="model-effort-header"><span id="automationModelEffortTitle">思考深度</span></div><div role="listbox" aria-labelledby="automationModelEffortTitle"><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="light"><span>Light</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option active" type="button" role="option" aria-selected="true" data-automation-model-effort="median"><span>Median</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="high" hidden><span>High</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="extra-high" hidden><span>Extra High</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="max"><span>Max</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button></div></div></div></div></div></div></div>
+            <div class="automation-field"><div class="automation-label" id="automationInstructionLabel">指令 <b aria-hidden="true">*</b></div><div class="automation-prompt-box"><div class="automation-prompt-input" id="automationInstruction" role="textbox" aria-labelledby="automationInstructionLabel" aria-multiline="true" contenteditable="true" data-placeholder="描述 Agent 每次需要完成的工作；输入 @ 搜索并引用内容，输入 / 调用 Skill，点击 + 选择 Agent"></div><div class="automation-prompt-tools"><div class="automation-model-switch model-switch"><input id="automationModel" type="hidden" value="GLM-5.3 Flash"><input id="automationModelEffort" type="hidden" value="median"><button class="model-toggle" id="automationModelToggle" type="button" aria-haspopup="dialog" aria-controls="automationModelMenu" aria-expanded="false" aria-label="切换定时任务模型，当前 GLM-5.3 Flash，思考深度 Median"><span class="model-current-label"><span id="automationCurrentModel">GLM-5.3 Flash</span><span class="model-current-effort" id="automationCurrentEffort">Median</span></span><svg class="icon model-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></button><div class="model-menu automation-model-menu" id="automationModelMenu" role="dialog" aria-labelledby="automationModelMenuTitle" aria-hidden="true"><div class="model-menu-panel"><span class="model-menu-title" id="automationModelMenuTitle">选择模型</span><div role="group" aria-labelledby="automationModelMenuTitle"><div class="model-row"><button class="model-option automation-model-option" type="button" aria-pressed="false" data-automation-model="GPT Luna"><span class="model-name">GPT Luna</span><svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-expand automation-model-expand" type="button" aria-label="选择 GPT Luna 的思考深度" aria-haspopup="listbox" aria-controls="automationModelEffortMenu" aria-expanded="false" data-automation-model-expand="GPT Luna"><svg class="model-submenu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 5 5-5 5"/></svg></button></div><div class="model-row"><button class="model-option automation-model-option active" type="button" aria-pressed="true" data-automation-model="GLM-5.3 Flash"><span class="model-name">GLM-5.3 Flash</span><svg class="model-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-expand automation-model-expand" type="button" aria-label="选择 GLM-5.3 Flash 的思考深度" aria-haspopup="listbox" aria-controls="automationModelEffortMenu" aria-expanded="false" data-automation-model-expand="GLM-5.3 Flash"><svg class="model-submenu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 5 5-5 5"/></svg></button></div></div></div><div class="model-effort-menu" id="automationModelEffortMenu" role="group" aria-labelledby="automationModelEffortTitle" aria-hidden="true"><div class="model-effort-header"><span id="automationModelEffortTitle">思考深度</span></div><div role="listbox" aria-labelledby="automationModelEffortTitle"><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="light"><span>Light</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option active" type="button" role="option" aria-selected="true" data-automation-model-effort="median"><span>Median</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="high" hidden><span>High</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="extra-high" hidden><span>Extra High</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button><button class="model-effort-option automation-model-effort-option" type="button" role="option" aria-selected="false" data-automation-model-effort="max"><span>Max</span><svg class="model-effort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></button></div></div></div></div></div></div></div>
             <div class="automation-field"><label class="automation-label" for="automationLocation">运行位置</label><div class="automation-location-control"><select id="automationLocation"></select></div><div class="automation-help">每次运行都会在所选位置新建对话。</div></div>
             <div class="automation-field"><div class="automation-label">激活区间<span>北京时间</span></div><div class="automation-date-grid"><label><span>开始时间</span><input id="automationStartDate" type="datetime-local"></label><label><span>结束时间（可选）</span><input id="automationEndDate" type="datetime-local"></label></div></div>
 
@@ -8724,6 +8823,7 @@
     };
     let currentProjectDetailId = null;
     let activeProjectDetailTab = 'assets';
+    let projectConversationSourceFilter = 'all';
     let currentAssetFolderId = '';
     let selectedAssetId = '';
     let draggedAssetId = null;
@@ -8955,7 +9055,7 @@
       ['qa', '问答整理', '将资料整理为常见问题和回答'],
       ['presentation', '演示提纲', '生成演示文稿结构与讲述要点'],
       ['calendar', 'calendar', '辅助创建定时任务，确认任务内容、运行位置和运行时间'],
-      ['agent-creator', 'agent-creator', '辅助创建 Agent，配置名称、描述、工作指令、模型、Skill 和关联项目']
+      ['agent-creator', 'agent-creator', '辅助创建 Agent，配置名称、描述、工作指令、模型和 Skill']
     ].map(([id, name, description]) => ({ id: `skill-${id}`, name, description }));
 
     const suggestions = {
@@ -9073,7 +9173,7 @@
     }
 
     function canShareConversation(state, generating, isShared) {
-      if (state === 'seatable-connect') return false;
+      if (state === 'seatable-connect' || state === 'agent-chat') return false;
       return state !== 'empty' && state !== 'source-finder' && !generating && !isShared;
     }
 
@@ -9091,7 +9191,7 @@
         ? '回答生成完成后可分享'
         : currentConversationState === 'empty'
           ? '对话中暂无内容'
-          : ['source-finder', 'seatable-connect'].includes(currentConversationState) ? '演示对话仅在当前页面可用'
+          : ['source-finder', 'seatable-connect', 'agent-chat'].includes(currentConversationState) ? '演示对话暂不支持分享'
             : isShared ? '只读快照不可再次分享' : '';
     }
 
@@ -9106,6 +9206,7 @@
       }
       updateConversationActions();
       syncConversationLocationUi();
+      if (typeof clearWorkbenchAgentView === 'function') clearWorkbenchAgentView();
     }
 
     function writeTextToClipboard(text) {
@@ -9160,7 +9261,7 @@
       workspace.classList.remove('shared-mode', 'share-invalid-mode');
       shareInvalid.hidden = true;
       composerInput.contentEditable = 'true';
-      composerInput.dataset.placeholder = 'Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill 或 Agent';
+      composerInput.dataset.placeholder = 'Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill，点击 + 选择 Agent';
       [plusBtn, manualQaBtn, sendBtn].forEach(button => { button.disabled = false; });
       messages.querySelectorAll('button, input, textarea, select').forEach(control => { control.disabled = false; });
       artifact.querySelectorAll('button, input, textarea, select').forEach(control => { control.disabled = false; });
@@ -9230,7 +9331,7 @@
         option.classList.toggle('active', active);
         option.setAttribute('aria-selected', String(active));
       });
-      composerInput.dataset.placeholder = 'Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill 或 Agent';
+      composerInput.dataset.placeholder = 'Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill，点击 + 选择 Agent';
       if (suggestPop.classList.contains('mention-pop') && suggestPop.classList.contains('open')) renderMentionResults();
     }
 
@@ -9342,6 +9443,7 @@
 
     function setModel(option) {
       const model = applyModelSelection(option, true);
+      if (typeof activeWorkbenchAgentChat === 'function' && activeWorkbenchAgentChat()) { activeWorkbenchAgentChat().model = model; saveWorkbenchAgentChats(); }
       closeModelMenu();
       modelToggle.focus();
       showToast(`已切换到 ${model}，思考深度为 Median`);
@@ -9536,6 +9638,7 @@
       close: '<path d="m6 6 12 12M18 6 6 18"/>',
       skill: '<path d="m12 2 8 4.5v9L12 20l-8-4.5v-9Z"/><path d="M12 11 4 6.5m8 4.5 8-4.5M12 11v9"/>',
       unlink: '<path d="m17 7 2-2M7 17l-2 2M5 5l14 14M8 11l-3 3a4 4 0 0 0 5 6l3-3M11 8l3-3a4 4 0 0 1 6 5l-3 3"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
       robot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>'
     };
     function vzIcon(name, robot = false) {
@@ -9548,6 +9651,7 @@
       return {
         id: value.id.slice(0, 100), name: demoNames[string('name')] || string('name'), description: string('description'), instruction: string('instruction'),
         model: string('model') === 'GPT Luna' ? 'GPT Luna' : 'GLM-5.3 Flash',
+        vanishProjectId: Object.hasOwn(value, 'vanishProjectId') ? string('vanishProjectId') : Array.isArray(value.projectIds) && value.projectIds.length === 1 && typeof value.projectIds[0] === 'string' ? value.projectIds[0] : '',
         configMode: value.configMode === 'existing' || value.sourceAgentId ? 'existing' : 'custom', sourceAgentId: string('sourceAgentId'),
         projectIds: Array.isArray(value.projectIds) ? [...new Set(value.projectIds.filter(id => typeof id === 'string'))].slice(0, 100) : [],
         skillIds: Array.isArray(value.skillIds) ? [...new Set(value.skillIds.filter(id => typeof id === 'string'))].slice(0, 100) : [],
@@ -9558,9 +9662,9 @@
     }
     function initialVanishAgents() {
       return [
-        { id: 'vz-sentiment', name: '舆情 Agent', description: '汇总研究与项目动态，解答资料中的问题，生成工作简报。', instruction: '你是团队的舆情与项目协作助手。\n优先根据关联项目中的最新资产回答，并注明资料来源。\n跨项目问题应分别说明依据；资料不足时明确告知。\n可以生成简报和草稿，不修改已有资料。', projectIds: ['project-finance', 'project-planning'], botId: 'demo-bot-sentiment', botName: '舆情 Agent', visibility: 'PUBLIC', updatedAt: Date.now() },
-        { id: 'vz-research', name: '研报 Agent', description: '提取研究观点和数据，辅助生成财务研究报告。', instruction: '根据关联项目中的研究资料提取观点、数据与风险。\n所有结论保留来源；无法核验的信息标记为待确认。', projectIds: ['project-finance'], botId: '', botName: '', visibility: '', updatedAt: Date.now() },
-        { id: 'vz-personal', name: '个人研究 Agent', description: '整理个人研究资料，生成分析草稿。', instruction: '帮助我整理研究资料，核对指标口径，生成分析草稿。', projectIds: ['project-finance'], botId: 'demo-bot-personal', botName: '个人研究 Agent', visibility: 'PRIVATE', updatedAt: Date.now() }
+        { id: 'vz-sentiment', name: '舆情 Agent', description: '汇总研究与项目动态，解答资料中的问题，生成工作简报。', instruction: '你是团队的舆情与项目协作助手。\n根据当前对话和可用资料回答，并注明资料来源；资料不足时明确告知。\n可以生成简报和草稿，不修改已有资料。', projectIds: [], vanishProjectId: 'project-planning', botId: 'demo-bot-sentiment', botName: '舆情 Agent', visibility: 'PUBLIC', updatedAt: Date.now() },
+        { id: 'vz-research', name: '研报 Agent', description: '提取研究观点和数据，辅助生成财务研究报告。', instruction: '根据当前对话提供的研究资料提取观点、数据与风险。\n所有结论保留来源；无法核验的信息标记为待确认。', projectIds: [], vanishProjectId: 'project-finance', botId: '', botName: '', visibility: '', updatedAt: Date.now() },
+        { id: 'vz-personal', name: '个人研究 Agent', description: '整理个人研究资料，生成分析草稿。', instruction: '帮助我整理研究资料，核对指标口径，生成分析草稿。', projectIds: [], vanishProjectId: 'project-finance', botId: 'demo-bot-personal', botName: '个人研究 Agent', visibility: 'PRIVATE', updatedAt: Date.now() }
       ];
     }
     function withDefaultVanishAgent(agents) {
@@ -9569,6 +9673,7 @@
         id: VANISH_DEFAULT_AGENT_ID, name: '数据部 Agent', description: '数据部默认智能助手',
         instruction: '你是数据部智能助手，帮助用户查询信息、整理数据、生成工作产物。根据当前会话提供的资料回答，资料不足时明确说明。',
         projectIds: [], skillIds: [],
+        vanishProjectId: savedDefault?.vanishProjectId || '',
         botId: savedDefault?.botId || '', botName: savedDefault?.botName || '', visibility: savedDefault?.visibility || '',
         updatedAt: savedDefault?.updatedAt || Date.now()
       });
@@ -9582,7 +9687,13 @@
       } catch (error) { /* Fall back to demonstrative data when storage is unavailable. */ }
       return withDefaultVanishAgent(initialVanishAgents().map(agent => normalizeVanishAgent({ ...agent, skillIds: agent.id === 'vz-sentiment' ? ['skill-summary', 'skill-report'] : agent.id === 'vz-research' ? ['skill-research'] : [] })));
     }
+    const WORKBENCH_AGENT_CHATS_KEY = 'plannerai-agent-chats-v1';
+    const workbenchAgentChats = new Map();
     let vanishAgents = readVanishAgents();
+    const PROJECT_VANISH_CONNECTIONS_KEY = 'plannerai-project-vanish-connections-v1';
+    let projectVanishConnections = readProjectVanishConnections();
+    let projectVanishAuth = null;
+    let projectVanishExpiryTimer = null;
     syncVanishImCapability();
     const requestedVanishLayout = new URLSearchParams(window.location.search).get('vanishLayout');
     const vanishLayout = ['a', 'b', 'c'].includes(requestedVanishLayout) ? requestedVanishLayout : 'a';
@@ -9609,20 +9720,20 @@
         agentBotId: 'bot-data-department',
         conversation: { type: 'DIRECT', conversationId: 'conv-direct-zhang' }, peerName: '张三',
         messages: [
-          { messageId: 'direct-01', direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-11-11T09:20:00+08:00', content: '帮我整理今天的数据质检情况，重点列出需要人工核验的问题。' },
-          { messageId: 'direct-02', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-11-11T09:20:12+08:00', content: '可以。我会按问题、影响范围和建议处理方式整理。请把需要核验的材料发给我。' },
-          { messageId: 'direct-03', direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-11-11T09:22:00+08:00', content: '重复项请合并，无法确认的口径单独标成“待核验”，不要直接下结论。' },
-          { messageId: 'direct-04', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-11-11T09:22:08+08:00', content: '收到。整理时会合并重复项，保留每项的来源，并将无法确认的口径列入“待核验”部分。' }
+          { messageId: 'direct-01', direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-12-04T13:48:09+08:00', content: '？' },
+          { messageId: 'direct-02', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-12-04T13:48:13+08:00', durationSeconds: 4, runSteps: ['理解消息与当前会话上下文', '整理可提供的帮助和需要补充的信息'], content: '你好，张三，我在。\n\n你只发了一个「？」，我这边还没有收到具体问题。可以告诉我你想了解什么：\n\n• 内部知识：表和字段含义、指标口径、数据加工逻辑或业务流程。\n• 具体文档：上传文件或提供链接，我可以帮你提取要点、核对规则。\n• 规划工作：整理业务需求，列出字段、加工规则和待确认事项。\n\n你补充一下具体问题，我接着处理。' },
+          { messageId: 'direct-03', direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-12-04T13:49:02+08:00', content: '我在整理财务数据口径，集团和母公司的收入可以直接合并吗？先帮我列一个核对清单。' },
+          { messageId: 'direct-04', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-12-04T13:49:10+08:00', durationSeconds: 8, runSteps: ['识别合并范围与统计口径问题', '拆分核对项和待确认材料', '生成口径核对清单'], content: '建议先分别保留集团口径和母公司口径，确认范围后再决定如何加工。可以按下面几项核对：\n\n1. 报表范围：原文使用的是合并报表，还是母公司报表。\n2. 指标定义：收入名称、单位、币种和统计期间是否一致。\n3. 重复计算：集团口径是否已经包含母公司，是否涉及内部交易抵销。\n4. 来源依据：记录原文位置、报表名称和对应字段。\n5. 待确认项：范围不清楚或依据冲突时单独列出，交由规划人员确认。\n\n你可以把原文和现有字段映射发过来，我再逐项帮你检查。' }
         ]
       },
       group: {
         agentBotId: 'bot-data-department',
         conversation: { type: 'GROUP', conversationId: 'conv-group-rd', groupId: '101' }, groupName: '研发协作群',
         messages: [
-          { messageId: 'group-01', direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-11-11T09:30:00+08:00', content: '@数据部助手 帮我们把本周数据质量问题汇总成一份简报，按业务组归类。' },
-          { messageId: 'group-02', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-11-11T09:30:10+08:00', content: '@张三 可以。简报将按业务组整理问题、影响范围、待核验项和建议处理方式。请提供本周的问题清单。' },
-          { messageId: 'group-03', direction: 'inbound', sender: { userCode: '10002', displayName: '李四' }, sentAt: '2026-11-11T09:32:00+08:00', content: '@数据部助手 财务组的集团口径和母公司口径请分开整理，也加上需要跟进的负责人。' },
-          { messageId: 'group-04', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-11-11T09:32:09+08:00', content: '@李四 收到。财务组会按集团与母公司两种口径分别整理，问题清单中增加“跟进负责人”一列。' }
+          { messageId: 'group-01', direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-12-04T14:20:00+08:00', content: '@数据部助手 帮我们整理本周数据质量简报，按业务组归类，重点看口径冲突和规则缺口。' },
+          { messageId: 'group-02', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-12-04T14:20:04+08:00', durationSeconds: 4, runSteps: ['识别简报范围与重点问题', '整理简报结构和所需材料'], content: '@张三 可以，简报先按三个部分整理：\n\n• 问题概览：按业务组汇总异常类型、影响范围和处理状态。\n• 重点事项：单独列出口径冲突、规则缺口及需要人工确认的事项。\n• 跟进清单：记录负责人、下一步动作和预计完成时间。\n\n请把本周问题清单和已经确认的处理结论发到这里，我会合并重复项，并保留每项的来源。' },
+          { messageId: 'group-03', direction: 'inbound', sender: { userCode: '10002', displayName: '李四' }, sentAt: '2026-12-04T14:21:00+08:00', content: '@数据部助手 财务组请把集团和母公司口径分开，暂时无法确认的事项不要合并，也加上待确认人。' },
+          { messageId: 'group-04', direction: 'outbound', sender: { agentBotId: 'bot-data-department', displayName: '数据部助手' }, sentAt: '2026-12-04T14:21:07+08:00', durationSeconds: 7, runSteps: ['补充财务组口径要求', '更新待确认事项与跟进字段'], content: '@李四 收到，财务组会按以下方式单独整理：\n\n1. 集团口径和母公司口径分别成组，不混用字段或结论。\n2. 无法确认的事项标记为「待核验」，保留原始描述和来源。\n3. 跟进清单增加「负责人」「待确认人」「下一步动作」。\n\n后续材料补齐后，我再汇总成简报草稿，供大家核对。' }
         ]
       }
     };
@@ -9658,7 +9769,6 @@
     function isVanishAgentConfigured(agent) {
       const config = resolveVanishAgentConfig(agent);
       return Boolean(agent && !agent.deletedAt && agent.name.trim() && config?.instruction.trim()
-        && config.projectIds.every(id => projects.some(project => project.id === id))
         && config.skillIds.every(id => agentSkillCatalog.some(skill => skill.id === id)));
     }
     function vzVisibility(agent) {
@@ -9674,12 +9784,12 @@
     }
     function connectedVanishAgents() {
       const unique = new Map();
-      vanishAgents.forEach(agent => { if (!agent.deletedAt && agent.botId && !unique.has(agent.botId)) unique.set(agent.botId, agent); });
+      [...vanishAgents, ...projectVanishConnections].forEach(agent => { if (!agent.deletedAt && agent.botId && !unique.has(agent.botId)) unique.set(agent.botId, agent); });
       return [...unique.values()];
     }
     function syncVanishImCapability() { pluginState.vanish.capabilities.im = connectedVanishAgents().length > 0; }
     function vzProjectNames(agent) {
-      return (resolveVanishAgentConfig(agent)?.projectIds || []).map(id => projects.find(project => project.id === id)?.name || '项目已移除');
+      return agent?.vanishProjectId ? [projects.find(project => project.id === agent.vanishProjectId)?.name || '项目已移除'] : [];
     }
     function vzProjectSummary(agent) {
       const names = vzProjectNames(agent);
@@ -9704,7 +9814,7 @@
     }
     function captureVanishDraft() {
       if (!vanishEditorDraft || agentEditorShell.hidden) return;
-      for (const [field, id] of [['name', 'vzName'], ['description', 'vzDescription'], ['instruction', 'vzInstruction'], ['model', 'vzModel']]) {
+      for (const [field, id] of [['name', 'vzName'], ['description', 'vzDescription'], ['instruction', 'vzInstruction'], ['model', 'vzModel'], ['vanishProjectId', 'vzKnowledgeProject']]) {
         const input = document.getElementById(id);
         if (input) vanishEditorDraft[field] = input.value;
       }
@@ -9775,7 +9885,7 @@
     }
 
     function renderAgentManagement() {
-      return `<div class="vz-shell" data-layout="${vanishLayout}"><div class="settings-panel-head vz-agent-page-head"><div><h2 class="settings-panel-title" tabindex="-1">Agent</h2><p class="settings-panel-subtitle">配置工作指令、模型、Skill 和项目资料，也可连接 Vanish 智员。</p></div></div>${renderVanishAgentList()}</div>`;
+      return `<div class="vz-shell" data-layout="${vanishLayout}"><div class="settings-panel-head vz-agent-page-head"><div><h2 class="settings-panel-title" tabindex="-1">Agent</h2><p class="settings-panel-subtitle">配置工作指令、模型和 Skill，也可连接 Vanish 智员。</p></div></div>${renderVanishAgentList()}</div>`;
     }
 
     function refreshAgentManagement(focusSelector = '') {
@@ -9803,25 +9913,35 @@
       return `<div class="vz-shell"><section class="vz-mcp-settings" aria-labelledby="vzMcpTitle"><div class="vz-section-title"><div class="vz-mcp-title"><h4 id="vzMcpTitle">Vanish MCP</h4>${status}</div></div>${renderVanishMcpForm()}</section>${renderVanishAgentConnection()}</div>`;
     }
 
+    function renderVanishBotAvatar(profile, displayName) {
+      const avatar = typeof profile?.avatar === 'string' ? profile.avatar : '';
+      return `<span class="vz-im-avatar" role="img" aria-label="${escapeHtml(displayName)}的头像">${avatar ? `<img data-vz-avatar src="${escapeHtml(avatar)}" alt="" referrerpolicy="no-referrer">` : ''}<span data-vz-avatar-fallback ${avatar ? 'hidden' : ''}>${vzIcon('user')}</span></span>`;
+    }
+
+    function renderVanishConnectionRow(agent, inProject = false) {
+      const isDefault = agent.id === VANISH_DEFAULT_AGENT_ID;
+      const connected = Boolean(agent.botId);
+      const info = connected ? vanishImProfiles.get(agent.botId) || { profile: null, status: 'idle' } : { profile: null, status: 'idle' };
+      const profile = info.profile || { displayName: agent.botName || agent.name, visibilityMode: agent.visibility };
+      const botName = profile.displayName || agent.name;
+      const visibility = connected ? { PRIVATE: '私有', PUBLIC: '公有' }[profile.visibilityMode] || '暂未获取' : '';
+      const project = projects.find(project => project.id === agent.vanishProjectId);
+      const scope = isDefault ? '对话' : project?.name || '—';
+      const action = inProject
+        ? `<button class="plugin-button vz-btn" type="button" data-project-vz-disconnect="${escapeHtml(agent.botId)}">断开连接</button>`
+        : isDefault
+          ? connected
+            ? `<button class="plugin-button vz-btn" type="button" data-vz-action="im-disconnect" data-vz-id="${escapeHtml(agent.botId)}" aria-label="断开 ${escapeHtml(botName)} 的连接">断开连接</button>`
+            : `<button class="plugin-button vz-btn" type="button" data-vz-action="plugin-connect" data-vz-id="${escapeHtml(agent.id)}" aria-label="连接普通对话的 Vanish 智员">${vzIcon('link')}连接 Vanish</button>`
+          : `<button class="plugin-button vz-btn" type="button" data-vz-action="view-project-connection" data-vz-id="${escapeHtml(agent.botId)}" aria-label="查看 ${escapeHtml(botName)} 的连接">查看连接</button>`;
+      return `<li class="vz-im-profile${inProject ? ' vz-im-project-profile' : ''}" data-vz-agent-id="${escapeHtml(agent.id)}" data-vz-bot-id="${escapeHtml(agent.botId)}"><div class="vz-im-identity">${renderVanishBotAvatar(profile, botName)}<div class="vz-im-profile-copy"><div class="vz-im-name-row"><span class="vz-im-name">${escapeHtml(botName)}</span></div>${info.status === 'loading' ? '<div class="vz-im-profile-status" role="status">正在获取智员信息…</div>' : info.status === 'error' ? `<div class="vz-im-profile-status" role="status">暂未获取智员信息 <button class="plugin-button vz-btn quiet" type="button" data-vz-action="im-profile-retry" data-vz-id="${escapeHtml(agent.botId)}">重新获取</button></div>` : ''}</div></div>${inProject ? '' : `<span class="vz-im-scope" title="${escapeHtml(scope)}">${escapeHtml(scope)}</span>`}<span class="vz-im-visibility">${visibility}</span><span class="vz-mcp-status ${connected ? 'active' : ''}" role="status">${connected ? '已连接' : '未连接'}</span>${action}</li>`;
+    }
+
     function renderVanishAgentConnection() {
-      const defaultAgent = vanishAgents.find(agent => agent.id === VANISH_DEFAULT_AGENT_ID);
-      const agents = [defaultAgent, ...vanishAgents.filter(agent => !agent.deletedAt && agent.botId && agent.id !== VANISH_DEFAULT_AGENT_ID)].filter(Boolean);
-      const rows = agents.map(agent => {
-        const connected = Boolean(agent.botId), isDefault = agent.id === VANISH_DEFAULT_AGENT_ID;
-        const info = connected ? vanishImProfiles.get(agent.botId) || { profile: null, status: 'idle' } : { profile: null, status: 'idle' };
-        const profile = info.profile || { displayName: agent.botName || agent.name, visibilityMode: agent.visibility };
-        const avatar = isDefault ? '../images/logo.jpg' : profile.avatar;
-        const botName = profile.displayName || agent.name;
-        const visibility = connected ? { PRIVATE: '私有', PUBLIC: '公有' }[profile.visibilityMode] || '暂未获取' : '';
-        const name = isDefault ? `<span class="vz-im-name">${escapeHtml(agent.name)}</span><span class="vz-im-default">默认</span>` : `<button class="vz-im-name vz-im-detail" type="button" data-vz-action="agent-detail" data-vz-id="${escapeHtml(agent.id)}" title="查看 ${escapeHtml(agent.name)} 的配置">${escapeHtml(agent.name)}</button>`;
-        const action = connected
-          ? `<button class="plugin-button vz-btn" type="button" data-vz-action="im-disconnect" data-vz-id="${escapeHtml(agent.botId)}" aria-label="断开 ${escapeHtml(agent.name)} 的连接">断开连接</button>`
-          : canConnectVanishAgent(agent)
-            ? `<button class="plugin-button vz-btn" type="button" data-vz-action="plugin-connect" data-vz-id="${escapeHtml(agent.id)}" aria-label="连接 ${escapeHtml(agent.name)} 的 Vanish 智员">${vzIcon('link')}连接 Vanish</button>`
-            : `<button class="plugin-button vz-btn" type="button" data-vz-action="agent-detail" data-vz-id="${escapeHtml(agent.id)}">完善配置</button>`;
-        return `<li class="vz-im-profile" data-vz-agent-id="${escapeHtml(agent.id)}" data-vz-bot-id="${escapeHtml(agent.botId)}"><div class="vz-im-identity"><span class="vz-im-avatar" role="img" aria-label="${escapeHtml(connected ? botName : agent.name)}的头像">${avatar ? `<img data-vz-avatar src="${escapeHtml(avatar)}" alt="" referrerpolicy="no-referrer">` : ''}<span data-vz-avatar-fallback ${avatar ? 'hidden' : ''}>${vzIcon('robot', true)}</span></span><div class="vz-im-profile-copy"><div class="vz-im-name-row">${name}</div>${connected && botName !== agent.name ? `<div class="vz-im-bot-name">智员 · ${escapeHtml(botName)}</div>` : ''}${info.status === 'loading' ? '<div class="vz-im-profile-status" role="status">正在获取智员信息…</div>' : info.status === 'error' ? `<div class="vz-im-profile-status" role="status">暂未获取智员信息 <button class="plugin-button vz-btn quiet" type="button" data-vz-action="im-profile-retry" data-vz-id="${escapeHtml(agent.botId)}">重新获取</button></div>` : ''}</div></div><span class="vz-im-visibility">${visibility}</span><span class="vz-mcp-status ${connected ? 'active' : ''}" role="status">${connected ? '已连接' : '未连接'}</span>${action}</li>`;
-      }).join('');
-      return `<section class="vz-plugin-agent-connection" aria-labelledby="vzAgentConnectionTitle"><div class="vz-overview-heading"><h4 id="vzAgentConnectionTitle">智员</h4><a class="vz-dashboard-link" href="?settings=agents" data-vz-action="manage-agents">管理 Agent${vzIcon('arrow')}</a></div><ul class="vz-im-list" aria-label="Agent 的 Vanish 智员连接">${rows}</ul></section>`;
+      const defaultAgent = vanishAgents.find(agent => agent.id === VANISH_DEFAULT_AGENT_ID && !agent.deletedAt);
+      const agents = [defaultAgent, ...connectedVanishAgents().filter(agent => agent.id !== VANISH_DEFAULT_AGENT_ID && (!defaultAgent?.botId || agent.botId !== defaultAgent.botId))].filter(Boolean);
+      const rows = agents.map(agent => renderVanishConnectionRow(agent)).join('');
+      return `<section class="vz-plugin-agent-connection" aria-labelledby="vzAgentConnectionTitle"><div class="vz-overview-heading"><h4 id="vzAgentConnectionTitle">智员</h4></div><ul class="vz-im-list" aria-label="Vanish 智员连接">${rows}</ul><p class="vz-im-project-hint">更多智员，可在对应项目的「智员」页签中绑定</p></section>`;
     }
     function refreshVanishImSection() {
       syncVanishImCapability(); updatePluginCards();
@@ -9830,15 +9950,14 @@
       if (activePluginId !== 'vanish' || !pluginDetailOverlay.classList.contains('open') || !section) return;
       const focused = section.contains(document.activeElement) ? { action: document.activeElement?.dataset.vzAction, id: document.activeElement?.dataset.vzId } : null;
       section.outerHTML = renderVanishAgentConnection();
-      if (focused?.action) ([...sectionParent.querySelectorAll('[data-vz-action]')].find(button => button.dataset.vzAction === focused.action && button.dataset.vzId === focused.id) || pluginConfigPane.querySelector('[data-vz-action="manage-agents"]'))?.focus({ preventScroll: true });
+      if (focused?.action) ([...sectionParent.querySelectorAll('[data-vz-action]')].find(button => button.dataset.vzAction === focused.action && button.dataset.vzId === focused.id) || sectionParent.querySelector('[data-vz-action="plugin-connect"], [data-vz-action="im-disconnect"], [data-vz-action="view-project-connection"]'))?.focus({ preventScroll: true });
     }
     async function queryVanishImProfile(botId) {
       // Prototype response shaped like agent.info.query; production uses an authenticated bridge per bot.
       await new Promise(resolve => setTimeout(resolve, 250));
       const agent = connectedVanishAgents().find(item => item.botId === botId);
       if (!agent) throw new Error('Vanish identity disconnected');
-      const avatar = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#e9f0fa"/><g fill="none" stroke="#5273a6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 32V20H36"/><rect x="22" y="32" width="52" height="42" rx="10"/><path d="M14 50h8m52 0h8M36 46v8m24-8v8M37 64h22"/></g></svg>`;
-      return { agentBotId: botId, displayName: agent.botName || agent.name, avatar: `data:image/svg+xml,${encodeURIComponent(avatar)}`, visibilityMode: agent.visibility, status: 'ONLINE' };
+      return { agentBotId: botId, displayName: agent.botName || agent.name, avatar: '', visibilityMode: agent.visibility, status: 'ONLINE' };
     }
     async function refreshVanishImProfile(botId = '') {
       if (!botId) return Promise.all(connectedVanishAgents().map(agent => refreshVanishImProfile(agent.botId)));
@@ -9962,7 +10081,6 @@
         <div class="automation-field"><label class="automation-label vz-field-label" for="vzInstruction">工作指令 <span class="vz-required-dot" aria-hidden="true"></span></label><textarea class="vz-input vz-instruction" id="vzInstruction" data-vz-field required maxlength="6000" placeholder="定义职责、工作步骤、输出要求和边界">${escapeHtml(agent.instruction)}</textarea></div>
         <div class="automation-field"><label class="automation-label vz-field-label" for="vzModel">模型 <span class="vz-required-dot" aria-hidden="true"></span></label><select id="vzModel" data-vz-field required>${Object.keys(modelEffortSupport).map(model => `<option value="${escapeHtml(model)}"${model === (agent.model || 'GLM-5.3 Flash') ? ' selected' : ''}>${escapeHtml(model)}</option>`).join('')}</select></div>
         ${renderVanishResourceField('skills')}
-        ${renderVanishResourceField('projects')}
         <section class="automation-field" id="vzPreview" aria-labelledby="vzConnectionTitle">${renderVanishPreview()}</section>
       </div>`;
     }
@@ -9973,14 +10091,14 @@
     function renderExistingVanishSourceOptions() {
       const query = vanishSourceSearch.trim().toLocaleLowerCase();
       const sources = availableVanishSourceAgents().filter(agent => `${agent.name} ${agent.description}`.toLocaleLowerCase().includes(query));
-      return sources.length ? sources.map(agent => `<button class="vz-source-option" type="button" role="option" aria-selected="${vanishEditorDraft.sourceAgentId === agent.id}" data-vz-action="select-source" data-vz-id="${escapeHtml(agent.id)}"><span class="vz-avatar">${vzIcon('robot', true)}</span><span class="vz-source-copy"><strong>${escapeHtml(agent.name)}</strong><small>${escapeHtml(agent.description || '独立 Agent 配置')}</small><small>${agent.projectIds.length} 个项目 · ${agent.skillIds.length} 个 Skill</small></span></button>`).join('') : '<p class="vz-help">没有匹配的 Agent</p>';
+      return sources.length ? sources.map(agent => `<button class="vz-source-option" type="button" role="option" aria-selected="${vanishEditorDraft.sourceAgentId === agent.id}" data-vz-action="select-source" data-vz-id="${escapeHtml(agent.id)}"><span class="vz-avatar">${vzIcon('robot', true)}</span><span class="vz-source-copy"><strong>${escapeHtml(agent.name)}</strong><small>${escapeHtml(agent.description || '独立 Agent 配置')}</small><small>${agent.skillIds.length} 个 Skill</small></span></button>`).join('') : '<p class="vz-help">没有匹配的 Agent</p>';
     }
     function renderExistingVanishAgentEditor() {
       const agent = vanishEditorDraft;
       const source = vanishAgents.find(item => item.id === agent.sourceAgentId);
       const selecting = vanishSourceChoosing || !source;
       const effective = resolveVanishAgentConfig(agent);
-      return `<div class="automation-editor-form vz-agent-settings" role="form" aria-label="Agent 设置"><section class="automation-field"><div class="automation-label">${selecting ? '选择现有 Agent' : '使用的 Agent'}</div>${selecting ? `<label class="vz-picker-search">${vzIcon('search')}<input id="vzSourceSearch" type="search" aria-label="搜索现有 Agent" placeholder="搜索 Agent 名称或简介" value="${escapeHtml(vanishSourceSearch)}"></label><div class="vz-source-options" id="vzSourceOptions" role="listbox" aria-label="现有 Agent">${renderExistingVanishSourceOptions()}</div>` : `<div class="vz-source-selected"><span class="vz-avatar">${vzIcon('robot', true)}</span><div class="vz-source-copy"><strong>${escapeHtml(source.name)}</strong><small>${escapeHtml(source.description || '独立 Agent 配置')}</small><small>${effective?.projectIds.length || 0} 个项目 · ${effective?.skillIds.length || 0} 个 Skill</small></div><button class="plugin-button vz-btn" type="button" data-vz-action="change-source">更换</button></div>`}<p class="vz-source-note">指令、项目和 Skill 随来源 Agent 更新。</p></section>${source ? `<div class="automation-field"><label class="automation-label vz-field-label" for="vzName">名称 <span class="vz-required-dot" aria-hidden="true"></span></label><input id="vzName" data-vz-field required maxlength="30" value="${escapeHtml(agent.name)}"></div><section class="automation-field" id="vzPreview" aria-labelledby="vzConnectionTitle">${renderVanishPreview()}</section>` : ''}</div>`;
+      return `<div class="automation-editor-form vz-agent-settings" role="form" aria-label="Agent 设置"><section class="automation-field"><div class="automation-label">${selecting ? '选择现有 Agent' : '使用的 Agent'}</div>${selecting ? `<label class="vz-picker-search">${vzIcon('search')}<input id="vzSourceSearch" type="search" aria-label="搜索现有 Agent" placeholder="搜索 Agent 名称或简介" value="${escapeHtml(vanishSourceSearch)}"></label><div class="vz-source-options" id="vzSourceOptions" role="listbox" aria-label="现有 Agent">${renderExistingVanishSourceOptions()}</div>` : `<div class="vz-source-selected"><span class="vz-avatar">${vzIcon('robot', true)}</span><div class="vz-source-copy"><strong>${escapeHtml(source.name)}</strong><small>${escapeHtml(source.description || '独立 Agent 配置')}</small><small>${effective?.skillIds.length || 0} 个 Skill</small></div><button class="plugin-button vz-btn" type="button" data-vz-action="change-source">更换</button></div>`}<p class="vz-source-note">指令、模型和 Skill 随来源 Agent 更新；智员资料来源单独配置。</p></section>${source ? `<div class="automation-field"><label class="automation-label vz-field-label" for="vzName">名称 <span class="vz-required-dot" aria-hidden="true"></span></label><input id="vzName" data-vz-field required maxlength="30" value="${escapeHtml(agent.name)}"></div><section class="automation-field" id="vzPreview" aria-labelledby="vzConnectionTitle">${renderVanishPreview()}</section>` : ''}</div>`;
     }
     function selectVanishSourceAgent(sourceId) {
       const source = availableVanishSourceAgents().find(agent => agent.id === sourceId);
@@ -10074,11 +10192,21 @@
       if (restoreFocus && kind) agentEditorShell.querySelector(`[data-vz-action="select-resources"][data-vz-kind="${kind}"]`)?.focus({ preventScroll: true });
     }
 
+    function vanishProjectOptions(projectId = '') {
+      const missing = projectId && !projects.some(project => project.id === projectId);
+      return `<option value="">不使用固定项目资料</option>${missing ? `<option value="${escapeHtml(projectId)}" selected disabled>原项目已删除，请重新选择</option>` : ''}${projects.map(project => `<option value="${escapeHtml(project.id)}"${project.id === projectId ? ' selected' : ''}>${escapeHtml(project.name || project.id)}</option>`).join('')}`;
+    }
+    function renderVanishKnowledgeSource(agent, inPlugin = false) {
+      const legacyMultiple = !agent.vanishProjectId && agent.projectIds?.length > 1;
+      const id = inPlugin ? `vzPluginProject-${agent.id}` : 'vzKnowledgeProject';
+      return `<div class="vz-knowledge-source${inPlugin ? ' vz-im-knowledge-source' : ''}"><label class="${inPlugin ? 'vz-help' : 'automation-label'}" for="${escapeHtml(id)}">资料来源<span class="vz-field-note">单选 · 选填</span></label><select id="${escapeHtml(id)}"${inPlugin ? ` data-vz-bot-project="${escapeHtml(agent.id)}"` : ' data-vz-field'} aria-label="${escapeHtml(agent.name)}的智员资料来源">${vanishProjectOptions(agent.vanishProjectId || '')}</select>${inPlugin ? '' : '<p class="vz-help">仅调用此智员时按权限检索项目文档，不影响工作台中的 Agent 对话。</p>'}${legacyMultiple ? '<p class="vz-legacy-source-note">旧配置引用了多个项目，请重新选择一个资料来源。</p>' : ''}</div>`;
+    }
     function renderVanishPreview() {
       const agent = vanishEditorDraft;
       return `<div class="automation-label"><h4 id="vzConnectionTitle">Vanish 智员</h4><span class="vz-connection-state ${agent.botId ? 'connected' : ''}">${agent.botId ? '已连接' : '未连接'}</span></div>
+        <div class="vz-integration-content">
         ${agent.botId ? `<div class="vz-bound-identity"><strong>${escapeHtml(agent.botName || agent.name)}</strong><span>${vzVisibility(agent)}</span></div>` : ''}
-        <div class="vz-integration-footer">${agent.botId ? `<button class="plugin-button vz-btn danger" type="button" data-vz-action="disconnect">${vzIcon('unlink')}断开连接</button>` : `<button class="plugin-button vz-btn" type="button" data-vz-action="connect">${vzIcon('link')}连接 Vanish 智员</button>`}</div>`;
+        <div class="vz-integration-footer">${agent.botId ? `<button class="plugin-button vz-btn danger" type="button" data-vz-action="disconnect">${vzIcon('unlink')}断开连接</button>` : `<button class="plugin-button vz-btn" type="button" data-vz-action="connect">${vzIcon('link')}连接 Vanish 智员</button>`}</div>${renderVanishKnowledgeSource(agent)}</div>`;
     }
 
     function setVanishEditorMessage(message, error = false) {
@@ -10096,7 +10224,7 @@
       if (vanishAgents.some(item => !item.deletedAt && item.id !== agent.id && item.name.trim() === agent.name.trim())) { setVanishEditorMessage('已有同名 Agent，请换一个名称。', true); document.getElementById('vzName')?.focus(); return false; }
       if (!effective.instruction.trim()) { setVanishEditorMessage('请填写 Agent 的工作指令。', true); document.getElementById('vzInstruction')?.focus(); return false; }
       if (!Object.hasOwn(modelEffortSupport, effective.model || 'GLM-5.3 Flash')) { setVanishEditorMessage('请选择有效的模型。', true); document.getElementById('vzModel')?.focus(); return false; }
-      if (effective.projectIds.some(id => !projects.some(project => project.id === id))) { setVanishEditorMessage('部分关联项目已移除，请重新选择。', true); agentEditorShell.querySelector('[data-vz-kind="projects"]')?.focus(); return false; }
+      if (agent.vanishProjectId && !projects.some(project => project.id === agent.vanishProjectId)) { setVanishEditorMessage('智员的资料来源项目已移除，请重新选择或清空。', true); document.getElementById('vzKnowledgeProject')?.focus(); return false; }
       if (effective.skillIds.some(id => !agentSkillCatalog.some(skill => skill.id === id))) { setVanishEditorMessage('部分 Skill 已移除，请完善来源配置。', true); agentEditorShell.querySelector('[data-vz-kind="skills"]')?.focus(); return false; }
       return true;
     }
@@ -10244,6 +10372,7 @@
       if (!button) return;
       closeAgentListMenus(true);
       const action = button.dataset.vzAction;
+      if (action === 'view-project-connection') { viewProjectVanishConnection(button.dataset.vzId); return; }
       if (action === 'manage-agents' || action === 'agent-detail') { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); if (vzConnectOverlay.classList.contains('open')) closeVanishConnectDialog(false); openAgentManagement(action === 'agent-detail' ? button.dataset.vzId : ''); return; }
       if (action === 'close-connect') { closeVanishConnectDialog(); return; }
       if (action === 'change-connect-target') { vanishConnectTargetId = ''; clearTimeout(vanishConnectTimer); refreshVanishConnectDialog('#vzConnectAgent'); return; }
@@ -10384,11 +10513,13 @@
     pluginConfigPane.addEventListener('toggle', event => {
       if (event.target.id === 'vanishMcpConfigDetails') vanishMcpConfigExpanded = event.target.open;
     }, true);
-    pluginConfigPane.addEventListener('error', event => {
+    function handleVanishAvatarError(event) {
       if (!event.target.matches?.('[data-vz-avatar]')) return;
       event.target.hidden = true;
       event.target.parentElement.querySelector('[data-vz-avatar-fallback]').hidden = false;
-    }, true);
+    }
+    pluginConfigPane.addEventListener('error', handleVanishAvatarError, true);
+    messages.addEventListener('error', handleVanishAvatarError, true);
     agentConfigPane.addEventListener('click', handleVanishAction);
     agentEditorShell.addEventListener('click', handleVanishAction);
     agentEditorShell.addEventListener('dblclick', event => {
@@ -10423,6 +10554,7 @@
     function handleAgentInput(event) {
       if (event.target.id === 'vzSourceSearch') { vanishSourceSearch = event.target.value; document.getElementById('vzSourceOptions').innerHTML = renderExistingVanishSourceOptions(); }
       if (event.target.matches('[data-vz-field]')) {
+        if (event.target.id === 'vzKnowledgeProject') vanishEditorDraft.projectIds = [];
         captureVanishDraft(); vanishEditorDirty = true; const cached = cacheVanishDraft();
         const preview = document.getElementById('vzPreview'); if (preview) preview.innerHTML = renderVanishPreview();
         const message = document.getElementById('vzEditorMessage'); message.textContent = cached ? '未保存' : '未保存'; message.className = 'vz-form-message';
@@ -10481,7 +10613,7 @@
       return `<div class="st-settings">
         <section aria-labelledby="stTokenTitle"><div class="st-section-title"><h3 id="stTokenTitle">Token</h3></div>
           <section class="st-token-block" id="stAccountSection" aria-labelledby="stAccountTitle">${renderSeatableAccount()}</section>
-          <section class="st-api-block" aria-labelledby="stApiTitle"><div class="st-token-heading"><h4 id="stApiTitle">API Token</h4></div><p class="st-copy" id="stApiHelp">每个API Token对应一个表权限。如果你只需要操作单个 base, 我们建议用这个，更加安全。</p>
+          <section class="st-api-block" aria-labelledby="stApiTitle"><div class="st-token-heading"><h4 id="stApiTitle">API Token</h4></div><p class="st-copy" id="stApiHelp">每个 API Token 对应一个 Base 权限。如果你只需要操作单个 base, 我们建议用这个，更加安全。</p>
             <form class="st-api-form" id="stApiForm" novalidate autocomplete="off" aria-labelledby="stApiTitle"><div class="st-input-shell"><input class="plugin-input" id="stApiToken" name="seatable-demo-api-token" type="password" placeholder="输入 API Token，例如 demo-roadmap-ro" aria-label="API Token" autocomplete="off" spellcheck="false" required aria-describedby="stApiHelp stApiStatus"><button class="st-eye" type="button" data-st-show="stApiToken" aria-label="显示 API Token" aria-pressed="false">${seatableIcon('eye')}</button></div><button class="plugin-button primary" id="stApiSubmit" type="submit">${seatableIcon('plus')}添加</button></form>
             <div class="st-inline-status" id="stApiStatus" role="status" aria-live="polite"></div><div id="stBases">${renderSeatableBases()}</div>
           </section>
@@ -11232,6 +11364,7 @@
     }
 
     function openSettings() {
+      resetProjectVanishAuth();
       clearVanishConversation();
       closeOverlays();
       exitAutomationEditorMode();
@@ -11313,7 +11446,7 @@
       if (!creationCanStart(kind)) return;
       if (kind === 'agent') {
         openAgentManagement(); beginVanishEditor();
-        Object.assign(vanishEditorDraft, { name: draft.name || '', description: draft.description || '', instruction: draft.instruction || '', model: draft.model || 'GLM-5.3 Flash', projectIds: draft.projectIds || [], skillIds: draft.skillIds || [] });
+        Object.assign(vanishEditorDraft, { name: draft.name || '', description: draft.description || '', instruction: draft.instruction || '', model: draft.model || 'GLM-5.3 Flash', projectIds: [], vanishProjectId: '', skillIds: draft.skillIds || [] });
         vanishEditorDirty = Boolean(draft.name || draft.instruction); cacheVanishDraft(); refreshAgentManagement('#vzName');
       } else {
         if (!projectId || !workspace.classList.contains('project-mode')) openAutomationManager();
@@ -11428,6 +11561,7 @@
       const requirements = text.replace(/^(?:请|帮我|请帮我)?(?:创建|新建)[^，,。\n]+[，,。]\s*/, '').trim() || text;
       const draft = { name: name.slice(0, 30), description: requirements.replace(/\s+/g, ' ').slice(0, 120), instruction: requirements.slice(0, 6000), projectIds, skillIds };
       if (kind === 'agent') {
+        draft.projectIds = [];
         const selectedModel = [...text.matchAll(/GPT Luna|GLM-5\.3 Flash/gi)].at(-1)?.[0];
         draft.model = selectedModel ? /^GPT Luna$/i.test(selectedModel) ? 'GPT Luna' : 'GLM-5.3 Flash' : defaultModel;
         return draft;
@@ -11508,9 +11642,9 @@
       if (!session.turns.length) { story.innerHTML = ''; return; }
       story.innerHTML = session.turns.map((turn, index) => {
         const prompt = `<div class="user-message"><div class="bubble user">${turn.promptHtml || escapeHtml(turn.prompt)}</div></div>`;
-        if (!turn.draft) return `<section class="creation-chat-turn">${prompt}<div class="creation-chat-reply"><p>${session.kind === 'agent' ? '你希望这个 Agent 完成什么工作？可以说明名称、工作要求，以及要使用的模型、Skill 和项目资料。模型默认使用当前选择，Skill 和关联项目可以留空。' : '你希望定时任务完成什么工作？请告诉我任务内容、运行频率和时间。'}</p></div></section>`;
+        if (!turn.draft) return `<section class="creation-chat-turn">${prompt}<div class="creation-chat-reply"><p>${session.kind === 'agent' ? '你希望这个 Agent 完成什么工作？可以说明名称、工作要求，以及要使用的模型和 Skill。模型默认使用当前选择；项目资料在连接智员后单独配置。' : '你希望定时任务完成什么工作？请告诉我任务内容、运行频率和时间。'}</p></div></section>`;
         const draft = turn.draft, latest = index === session.turns.length - 1;
-        const summary = `<dl class="creation-draft-summary"><dt>名称</dt><dd>${escapeHtml(draft.name)}</dd>${session.kind === 'agent' ? `<dt>描述</dt><dd>${escapeHtml(draft.description || '未填写')}</dd>` : ''}<dt>${session.kind === 'agent' ? '工作指令' : '工作内容'}</dt><dd>${escapeHtml(draft.instruction)}</dd>${session.kind === 'agent' ? `<dt>模型</dt><dd>${escapeHtml(draft.model)}</dd><dt>Skill</dt><dd>${draft.skillIds.length ? draft.skillIds.map(id => escapeHtml(agentSkillCatalog.find(skill => skill.id === id)?.name || '')).join('、') : '未选择'}</dd><dt>关联项目</dt><dd>${draft.projectIds.length ? draft.projectIds.map(id => escapeHtml(projects.find(project => project.id === id)?.name || '')).join('、') : '未关联'}</dd>` : `<dt>运行计划</dt><dd>${draft.needsSchedule ? '待补充' : escapeHtml(automationSchedule(draft))}</dd><dt>运行位置</dt><dd>${escapeHtml(automationLocationLabel(draft.location))}</dd>`}</dl>`;
+        const summary = `<dl class="creation-draft-summary"><dt>名称</dt><dd>${escapeHtml(draft.name)}</dd>${session.kind === 'agent' ? `<dt>描述</dt><dd>${escapeHtml(draft.description || '未填写')}</dd>` : ''}<dt>${session.kind === 'agent' ? '工作指令' : '工作内容'}</dt><dd>${escapeHtml(draft.instruction)}</dd>${session.kind === 'agent' ? `<dt>模型</dt><dd>${escapeHtml(draft.model)}</dd><dt>Skill</dt><dd>${draft.skillIds.length ? draft.skillIds.map(id => escapeHtml(agentSkillCatalog.find(skill => skill.id === id)?.name || '')).join('、') : '未选择'}</dd>` : `<dt>运行计划</dt><dd>${draft.needsSchedule ? '待补充' : escapeHtml(automationSchedule(draft))}</dd><dt>运行位置</dt><dd>${escapeHtml(automationLocationLabel(draft.location))}</dd>`}</dl>`;
         const actions = !latest ? '' : session.createdId ? `<div class="creation-chat-success">${creationIcon('check')}<span>${label} 已创建</span><button class="plugin-button vz-btn" type="button" data-creation-view>查看 ${label}</button></div>` : `<div class="creation-draft-actions"><button class="plugin-button vz-btn" type="button" data-creation-adjust>调整配置</button>${draft.needsSchedule ? '' : `<button class="plugin-button vz-btn primary" type="button" data-creation-confirm>确认创建</button>`}</div>`;
         return `<section class="creation-chat-turn">${prompt}<div class="creation-chat-reply"><p>${latest && session.createdId ? '已创建，可随时打开详情继续调整。' : draft.needsSchedule ? '还需要明确运行频率和时间，例如“每天上午9点”。也可以进入配置补充。' : '已整理好配置，你可以继续补充要求，或确认创建。'}</p>${summary}${actions}</div></section>`;
       }).join('');
@@ -11702,6 +11836,7 @@
     }
 
     function setTaskMode(on, preserveTitle = false) {
+      resetProjectVanishAuth();
       if (workspace.classList.contains('vanish-conversation-mode')) clearVanishConversation();
       taskMode = on;
       exitAutomationEditorMode();
@@ -12260,6 +12395,7 @@
     }
 
     function openAutomationManager() {
+      resetProjectVanishAuth();
       clearVanishConversation();
       closeOverlays();
       closeAutomationEditor(true);
@@ -13252,7 +13388,7 @@
       planningControlBtn.hidden = true;
       sendBtn.hidden = false;
       workspace.classList.remove('planning-queue-mode', 'planning-queue-paused');
-      if (!sharedSnapshotMode) composerInput.dataset.placeholder = 'Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill 或 Agent';
+      if (!sharedSnapshotMode) composerInput.dataset.placeholder = 'Shift + Enter 换行，支持粘贴上传附件；输入 @ 搜索并引用内容，输入 / 调用 Skill，点击 + 选择 Agent';
     }
 
     function loadPlanningSummaryConversation() {
@@ -14181,10 +14317,324 @@
       insertMentionReference(result.type, result.value, '@', result.metadata);
     }
 
+    // Each turn owns its sender snapshot; switching only changes the next run.
+    function workbenchAgentSnapshot(agentId) {
+      const agent = vanishAgents.find(item => item.id === agentId && !item.deletedAt);
+      if (!agent || !isVanishAgentConfigured(agent)) return null;
+      const config = resolveVanishAgentConfig(agent);
+      return { id: agent.id, name: agent.name, instruction: config.instruction, model: config.model || 'GLM-5.3 Flash', skillIds: [...config.skillIds] };
+    }
+    function workbenchAgentAvatar(agent) {
+      return `<span class="workbench-agent-avatar" aria-hidden="true">${agent.id === VANISH_DEFAULT_AGENT_ID ? '<img src="../images/logo.jpg" alt="">' : vzIcon('robot', true)}</span>`;
+    }
+    function activeWorkbenchAgentChat() {
+      return workbenchAgentChats.get(currentConversationId) || null;
+    }
+    function canSwitchWorkbenchAgent() {
+      return !sharedSnapshotMode && !activeVanishConversationKind && !conversationGenerating
+        && !activeWorkbenchAgentChat()?.running && ['empty', 'conversation', 'artifact', 'agent-chat'].includes(currentConversationState);
+    }
+    function saveWorkbenchAgentChats() {
+      const sessions = [...workbenchAgentChats.values()].slice(-40).map(chat => ({ ...chat, turns: chat.turns.slice(-150) }));
+      try { localStorage.setItem(WORKBENCH_AGENT_CHATS_KEY, JSON.stringify(sessions)); }
+      catch (error) { showToast('对话暂未保存到本机，请检查浏览器存储空间'); }
+    }
+    function removeWorkbenchAgentConversation(conversationId) {
+      const chat = workbenchAgentChats.get(conversationId);
+      if (chat) { chat.running = false; delete chat.runId; }
+      workbenchAgentChats.delete(conversationId);
+      saveWorkbenchAgentChats();
+    }
+    function updateWorkbenchAgentHistory(chat, row = activeConversationRow()) {
+      if (!row || row.dataset.conversationId !== chat.conversationId) return;
+      row.dataset.workbenchAgentChat = 'true';
+      row.dataset.currentAgentId = chat.activeAgentId;
+      chat.projectId = row.dataset.projectId || '';
+      const title = row.querySelector('.history-title');
+      const agent = workbenchAgentSnapshot(chat.activeAgentId);
+      if (title) {
+        delete title.dataset.agentCaption;
+        const names = [...new Set(chat.turns.filter(turn => turn.role === 'assistant').map(turn => turn.agent.name))];
+        title.title = names.length ? `参与回答：${names.join('、')}` : agent?.name || '';
+        chat.title = title.textContent.trim();
+      }
+      row.querySelector('.history-workbench-agent-icon')?.remove();
+    }
+    function ensureWorkbenchAgentChat() {
+      const row = activeConversationRow();
+      if (!row || !canSwitchWorkbenchAgent()) return null;
+      let chat = activeWorkbenchAgentChat();
+      if (!chat) {
+        chat = { conversationId: currentConversationId, activeAgentId: VANISH_DEFAULT_AGENT_ID, projectId: row.dataset.projectId || '', title: row.querySelector('.history-title')?.textContent.trim() || '新对话', draft: composerInput.textContent, turns: [], running: false };
+        // Keep the visible transcript when switching within an existing demo conversation.
+        if (currentConversationState !== 'empty') {
+          [...messages.children].filter(node => node.matches('.user-message, .bubble.ai') && node.getClientRects().length).forEach(node => {
+            const text = node.innerText.trim();
+            if (text) chat.turns.push(node.classList.contains('user-message') ? { role: 'user', text } : { role: 'assistant', text, agent: { id: VANISH_DEFAULT_AGENT_ID, name: '数据部 Agent' } });
+          });
+        }
+        workbenchAgentChats.set(chat.conversationId, chat);
+      }
+      updateWorkbenchAgentHistory(chat, row);
+      return chat;
+    }
+    function closeComposerAgentPicker(restoreFocus = false) {
+      document.getElementById('composerAgentPicker').hidden = true;
+      document.getElementById('composerAgentMenuButton').setAttribute('aria-expanded', 'false');
+      if (restoreFocus) composerInput.focus();
+    }
+    function renderComposerAgentOptions() {
+      const query = document.getElementById('composerAgentSearch').value.trim().toLocaleLowerCase();
+      const selectedId = activeWorkbenchAgentChat()?.activeAgentId || VANISH_DEFAULT_AGENT_ID;
+      const agents = vanishAgents.filter(agent => isVanishAgentConfigured(agent) && `${agent.name} ${agent.description}`.toLocaleLowerCase().includes(query));
+      document.getElementById('composerAgentOptions').innerHTML = agents.length ? agents.map(agent => `<button class="composer-agent-option" type="button" data-select-workbench-agent="${escapeHtml(agent.id)}" aria-pressed="${agent.id === selectedId}">${workbenchAgentAvatar(agent)}<span class="composer-agent-option-copy"><strong>${escapeHtml(agent.name)}</strong><small>${escapeHtml(agent.description || '按配置的工作指令与 Skill 回答')}</small></span><span class="agent-selected">${agent.id === selectedId ? '✓' : ''}</span></button>`).join('') : '<div class="composer-agent-empty">没有匹配的 Agent</div>';
+    }
+    function openComposerAgentPicker() {
+      if (!canSwitchWorkbenchAgent()) { showToast(activeVanishConversationKind ? '智员来源对话固定使用对应 Agent' : conversationGenerating ? '请等待当前任务结束后再更换 Agent' : '请在普通或项目对话中选择 Agent'); return; }
+      suggestPop.classList.remove('open'); closeModelMenu();
+      plusMenu.classList.add('open');
+      const picker = document.getElementById('composerAgentPicker');
+      picker.hidden = false;
+      document.getElementById('composerAgentMenuButton').setAttribute('aria-expanded', 'true');
+      document.getElementById('composerAgentSearch').value = '';
+      renderComposerAgentOptions();
+      requestAnimationFrame(() => {
+        const bounds = picker.getBoundingClientRect();
+        if (bounds.right > window.innerWidth - 16) picker.style.left = '10px';
+        document.getElementById('composerAgentSearch').focus();
+      });
+    }
+    function switchWorkbenchAgentChat(chat, agent) {
+      if (!chat || chat.running || !agent || chat.activeAgentId === agent.id) return false;
+      chat.activeAgentId = agent.id;
+      if (chat.turns.length) {
+        const last = chat.turns.at(-1);
+        const notice = { role: 'switch', text: `已切换至 ${agent.name}，后续消息将参考当前对话继续回答` };
+        if (last?.role === 'switch') chat.turns[chat.turns.length - 1] = notice;
+        else chat.turns.push(notice);
+      }
+      return true;
+    }
+    function selectWorkbenchAgent(agentId) {
+      if (!canSwitchWorkbenchAgent()) return;
+      const agent = workbenchAgentSnapshot(agentId);
+      if (!agent) { showToast('该 Agent 已删除或配置不完整，请重新选择'); renderComposerAgentOptions(); return; }
+      const chat = ensureWorkbenchAgentChat();
+      if (!chat) return;
+      const changed = switchWorkbenchAgentChat(chat, agent);
+      chat.model = agent.model;
+      closeComposerAgentPicker(); plusMenu.classList.remove('open');
+      const option = [...modelMenu.querySelectorAll('[data-model]')].find(item => item.dataset.model === agent.model);
+      if (option) applyModelSelection(option, true);
+      updateWorkbenchAgentHistory(chat);
+      if (chat.turns.length) renderWorkbenchAgentChat(chat);
+      syncWorkbenchAgentUi(); saveWorkbenchAgentChats(); composerInput.focus();
+      if (changed) showToast(`下一条消息由 ${agent.name} 回答`);
+    }
+    function syncWorkbenchAgentUi() {
+      const button = document.getElementById('composerAgentMenuButton');
+      const chat = activeWorkbenchAgentChat();
+      const agent = workbenchAgentSnapshot(chat?.activeAgentId || VANISH_DEFAULT_AGENT_ID);
+      const allowed = canSwitchWorkbenchAgent();
+      button.disabled = !allowed;
+      button.title = allowed ? '选择对话 Agent' : activeVanishConversationKind ? '智员来源对话固定使用对应 Agent' : '当前任务中不可更换 Agent';
+      const tab = document.getElementById('composerAgentTab');
+      tab.hidden = !chat || chat.activeAgentId === VANISH_DEFAULT_AGENT_ID || Boolean(activeVanishConversationKind) || sharedSnapshotMode;
+      const name = document.getElementById('composerAgentTabName');
+      name.innerHTML = `${workbenchAgentAvatar(agent || { id: chat?.activeAgentId })}<span>${escapeHtml(agent?.name || 'Agent 不可用')}</span>`;
+      name.disabled = !allowed;
+      document.getElementById('composerAgentRemove').disabled = !allowed;
+      if (chat?.running) sendBtn.disabled = true;
+      else if (!sharedSnapshotMode) sendBtn.disabled = false;
+    }
+    function renderWorkbenchAgentTurn(turn) {
+      if (turn.role === 'switch') return `<div class="workbench-agent-switch">${escapeHtml(turn.text)}</div>`;
+      if (turn.role === 'user') return `<article class="workbench-agent-turn workbench-agent-user"><div class="bubble user">${escapeHtml(turn.text)}</div></article>`;
+      return `<article class="workbench-agent-turn" data-answer-agent-id="${escapeHtml(turn.agent.id)}">${workbenchAgentAvatar(turn.agent)}<div class="workbench-agent-reply"><div class="workbench-agent-author">${escapeHtml(turn.agent.name)}</div><div class="workbench-agent-text">${escapeHtml(turn.text)}</div></div></article>`;
+    }
+    function renderWorkbenchAgentChat(chat) {
+      if (currentConversationId !== chat.conversationId || sharedSnapshotMode) return;
+      setTaskMode(true, true);
+      messages.classList.add('workbench-agent-chat-mode');
+      const story = document.getElementById('workbenchAgentStory');
+      story.hidden = false;
+      story.innerHTML = chat.turns.map(renderWorkbenchAgentTurn).join('') + (chat.running ? `<div class="workbench-agent-thinking" role="status">${escapeHtml(workbenchAgentSnapshot(chat.activeAgentId)?.name || 'Agent')} 正在整理回答…</div>` : '');
+      conversationTitle.textContent = chat.title;
+      syncWorkbenchAgentUi();
+      requestAnimationFrame(() => { messages.scrollTop = messages.scrollHeight; });
+    }
+    function workbenchAgentDemoReply(chat, agent, text) {
+      const previous = chat.turns.filter(turn => turn.role === 'user').at(-2);
+      const priorAnswer = chat.turns.filter(turn => turn.role === 'assistant').at(-1);
+      const project = projects.find(item => item.id === chat.projectId);
+      const context = project ? `本次对话位于「${project.name}」项目，可在当前项目中引用资料。` : '';
+      if (/擅长|介绍|能做什么|职责/.test(text)) return `我是${agent.name}。\n\n${agent.instruction}\n\n${context || '你可以补充问题、上传附件，或在项目中结合资料继续提问。'}`;
+      if (/总结|整理|汇总|提纲|报告/.test(text)) {
+        const requests = chat.turns.filter(turn => turn.role === 'user').slice(-5).map(turn => turn.text);
+        return `我会将这段对话整理为清晰的交付内容。\n\n当前任务：\n${requests.map((request, i) => `${i + 1}. ${request}`).join('\n')}\n\n${priorAnswer ? `前一轮由${priorAnswer.agent.name}回答，我会接着已有内容整理，保留依据与待确认项。` : '建议按背景、主要结论、依据和后续行动组织内容。'}${context ? `\n\n${context}` : ''}`;
+      }
+      const continuation = previous ? `我会接着前面的「${previous.text.slice(0, 70)}」继续处理。\n\n` : '';
+      const focus = /财务|研报|研究/.test(agent.name) ? '我会从指标口径、对比期间和主要驱动因素展开分析，并标明需要核验的依据。' : /舆情|协作/.test(agent.name) ? '我会提取关键变化、来源和影响，区分已确认内容与待核验信息，并整理成简报。' : '我会先确认问题和资料范围，再整理分析步骤、结论与需要补充的信息。';
+      return `${continuation}${focus}\n\n本轮问题：${text}${context ? `\n\n${context}` : ''}\n\n请继续补充具体数据或资料，也可以让我调整输出形式。`;
+    }
+    function submitWorkbenchAgentMessage(text) {
+      if (!text || !canSwitchWorkbenchAgent()) return false;
+      const chat = ensureWorkbenchAgentChat();
+      if (!chat) return false;
+      const agent = workbenchAgentSnapshot(chat.activeAgentId);
+      if (!agent) { showToast('当前 Agent 已不可用，请通过 + 重新选择'); return true; }
+      agent.model = currentModel.textContent.trim() || agent.model;
+      chat.model = agent.model;
+      lockConversationLocation(text);
+      const row = activeConversationRow();
+      row.dataset.historyState = 'agent-chat';
+      chat.title = row.querySelector('.history-title')?.textContent.trim() || text.slice(0, 22);
+      chat.projectId = row.dataset.projectId || '';
+      chat.turns.push({ role: 'user', text });
+      const answer = workbenchAgentDemoReply(chat, agent, text);
+      // Freeze sender/configuration at send time; late results never change another conversation.
+      const sender = { id: agent.id, name: agent.name };
+      const runId = `run-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      chat.running = true; chat.runId = runId; chat.draft = '';
+      setCurrentConversation(row, 'agent-chat'); conversationGenerating = true;
+      composerInput.innerHTML = ''; closeOverlays();
+      setArtifactVisible(false, true); updateWorkbenchAgentHistory(chat, row);
+      renderWorkbenchAgentChat(chat); updateConversationActions(); saveWorkbenchAgentChats();
+      setTimeout(() => {
+        if (chat.runId !== runId || !chat.running) return;
+        chat.turns.push({ role: 'assistant', text: answer, agent: sender, model: agent.model });
+        chat.running = false; delete chat.runId;
+        saveWorkbenchAgentChats();
+        if (currentConversationId === chat.conversationId && !sharedSnapshotMode) {
+          conversationGenerating = false; renderWorkbenchAgentChat(chat); updateConversationActions();
+        }
+      }, 650);
+      return true;
+    }
+    function clearWorkbenchAgentView() {
+      messages.classList.remove('workbench-agent-chat-mode');
+      document.getElementById('workbenchAgentStory').hidden = true;
+      closeComposerAgentPicker();
+      syncWorkbenchAgentUi();
+    }
+    function restoreWorkbenchAgentConversation(row) {
+      const chat = workbenchAgentChats.get(row.dataset.conversationId);
+      if (!chat) return false;
+      chat.projectId = row.dataset.projectId || '';
+      composerInput.textContent = chat.draft || '';
+      const model = chat.model || workbenchAgentSnapshot(chat.activeAgentId)?.model;
+      const option = [...modelMenu.querySelectorAll('[data-model]')].find(item => item.dataset.model === model);
+      if (option) applyModelSelection(option);
+      conversationGenerating = Boolean(chat.running);
+      syncWorkbenchAgentUi(); updateWorkbenchAgentHistory(chat, row); updateConversationActions();
+      if (!chat.turns.length) { loadEmptyConversation(); composerInput.textContent = chat.draft || ''; syncWorkbenchAgentUi(); return true; }
+      resetConversationModes(clearManualQaStory, clearPlanningStory, resetManualQaDraft);
+      clearDailyReportStory(); clearFinancialExtractionStory();
+      setArtifactVisible(false, true); renderWorkbenchAgentChat(chat);
+      return true;
+    }
+    function captureWorkbenchAgentDraft() {
+      const chat = activeWorkbenchAgentChat();
+      if (!chat || activeVanishConversationKind || sharedSnapshotMode) return;
+      chat.draft = composerInput.textContent;
+      const row = activeConversationRow();
+      if (row) updateWorkbenchAgentHistory(chat, row);
+      saveWorkbenchAgentChats();
+    }
+    const projectConversationPreviews = [
+      { id: 'conv-project-finance-normal-demo', projectId: 'project-finance', source: 'normal', title: '收入指标口径核对', prompt: '帮我整理营业收入字段的核对清单，集团和母公司口径分开。', reply: '可以按四项逐一核对：\n\n1. 报表范围：集团合并报表与母公司报表分别记录。\n2. 指标定义：确认收入名称、币种、单位和统计期间。\n3. 加工规则：检查累计值、当期值与内部交易抵销要求。\n4. 来源依据：保留原文页码、报表名称和字段映射。\n\n无法确认的口径单独列为待核验项。' },
+      { id: 'conv-project-finance-vanish-demo', projectId: 'project-finance', source: 'vanish', kind: 'finance-group', title: '财务规划协作群', prompt: '@数据部助手 财务组本周有哪些口径问题需要确认？请给一个汇总框架。', reply: '@张三 可以按「集团口径」「母公司口径」「暂未明确范围」三组整理。\n\n每项记录问题描述、涉及字段、原文依据、负责人和下一步动作；已确认的处理结论与待核验项分开展示。请把问题清单发到群里，我会继续补齐。' },
+      { id: 'conv-project-finance-automation-demo', projectId: 'project-finance', source: 'automation', automationId: 'automation-gold-report', title: '月度黄金分析报告 · 12月', prompt: '汇总本月黄金分析报告需要准备的资料，并生成检查清单。', reply: '本次报告资料清单已整理：\n\n• 行情：价格区间、月度涨跌和主要波动时点。\n• 储备：官方黄金储备及可核验的央行购金数据。\n• 资金：黄金 ETF 持仓变化与资金流向。\n• 供需：最新可用报告、统计期间和更新日期。\n\n各部分需补齐来源与口径后再形成正式结论。' },
+      { id: 'conv-project-planning-normal-demo', projectId: 'project-planning', source: 'normal', title: '年度规划里程碑梳理', prompt: '把年度规划拆成季度里程碑，先列一个讨论提纲。', reply: '建议按四个阶段讨论：\n\n第一季度：确认范围、负责人和验收口径。\n第二季度：完成核心场景试点，收集业务反馈。\n第三季度：补齐流程衔接与协作机制。\n第四季度：复盘效果，形成下一年度改进清单。\n\n每个里程碑再补上交付物、依赖事项和待确认决策。' },
+      { id: 'conv-project-planning-vanish-demo', projectId: 'project-planning', source: 'vanish', kind: 'planning-group', title: '产品规划协作群', prompt: '@数据部助手 帮大家统一一下本周规划评审要准备什么。', reply: '@张三 本周评审建议准备三类材料：\n\n1. 方案变化：本周新增或调整的需求及原因。\n2. 决策事项：可选方案、影响范围与需要确认的人。\n3. 交付计划：负责人、依赖关系和预计完成时间。\n\n未确认的事项保留在待决策清单中，不直接写成已定方案。' },
+      { id: 'conv-project-planning-automation-demo', projectId: 'project-planning', source: 'automation', automationId: 'automation-weekly-sync', title: '每周项目同步会 · 12月7日', prompt: '整理本周项目同步会材料，汇总进展、风险和下一步行动。', reply: '本周同步材料已形成草稿：\n\n• 进展概览：按工作流列出已完成事项及对应产物。\n• 待解决事项：记录阻塞原因、影响和待确认人。\n• 下周计划：按负责人整理下一步动作与完成时间。\n\n会议前请各负责人补齐实际进展，评审后再沉淀正式结论。' }
+    ];
+
+    function seedProjectConversationPreviews() {
+      const agent = workbenchAgentSnapshot(VANISH_DEFAULT_AGENT_ID);
+      for (const [index, preview] of projectConversationPreviews.entries()) {
+        if (!projects.some(project => project.id === preview.projectId)) continue;
+        let row = [...historyList.querySelectorAll('.history-row')].find(item => item.dataset.conversationId === preview.id);
+        if (!row) {
+          row = document.createElement('div');
+          row.className = 'history-row';
+          Object.assign(row.dataset, { conversationId: preview.id, projectId: preview.projectId, historyState: preview.source === 'vanish' ? 'vanish-group' : 'agent-chat', historyOrder: String(Date.now() - (index + 1) * 60000) });
+          row.innerHTML = `<svg class="history-pin-indicator" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M6 3h12l-2 6v4l2 2H6l2-2V9Z"/></svg><span class="history-title" role="button" tabindex="0">${escapeHtml(preview.title)}</span><span class="history-input-badge" hidden>待输入</span><button class="history-more" type="button" aria-label="${escapeHtml(preview.title)}的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>`;
+          historyList.append(row);
+        }
+        if (preview.source === 'vanish') {
+          Object.assign(row.dataset, { agentConversation: 'true', vanishKind: preview.kind, vanishConversationId: preview.id });
+          if (!row.querySelector('.history-vanish-source')) row.querySelector('.history-more').insertAdjacentHTML('beforebegin', '<span class="history-vanish-source" role="img" aria-label="由 Vanish 智员创建"><span class="history-vanish-badge">Vanish</span></span>');
+          vanishConversationPreviews[preview.kind] = {
+            agentBotId: `demo-project-bot-${preview.projectId}`, groupName: preview.title,
+            conversation: { type: 'GROUP', conversationId: preview.id, groupId: `demo-${preview.projectId}` },
+            messages: [
+              { messageId: `${preview.id}-user`, direction: 'inbound', sender: { userCode: '10001', displayName: '张三' }, sentAt: '2026-12-07T09:30:00+08:00', content: preview.prompt },
+              { messageId: `${preview.id}-assistant`, direction: 'outbound', sender: { agentBotId: `demo-project-bot-${preview.projectId}`, displayName: '数据部助手' }, sentAt: '2026-12-07T09:30:04+08:00', durationSeconds: 4, runSteps: ['理解群聊需求', '整理项目讨论要点'], content: preview.reply }
+            ]
+          };
+        } else {
+          if (preview.source === 'automation') {
+            Object.assign(row.dataset, { automationConversation: 'true', automationId: preview.automationId });
+            if (!row.querySelector('.history-automation-clock')) row.querySelector('.history-more').insertAdjacentHTML('beforebegin', '<span class="history-automation-clock" role="img" aria-label="由定时任务创建" title="由定时任务创建"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>');
+          }
+          if (!workbenchAgentChats.has(preview.id)) workbenchAgentChats.set(preview.id, {
+            conversationId: preview.id, activeAgentId: VANISH_DEFAULT_AGENT_ID, projectId: row.dataset.projectId || '', title: row.querySelector('.history-title').textContent.trim(), draft: '', running: false,
+            turns: [{ role: 'user', text: preview.prompt }, { role: 'assistant', text: preview.reply, agent }]
+          });
+        }
+      }
+    }
+
+    function restoreWorkbenchAgentChats() {
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(WORKBENCH_AGENT_CHATS_KEY)); } catch (error) { return; }
+      if (!Array.isArray(saved)) return;
+      for (const item of saved.slice(-40)) {
+        if (!item || typeof item.conversationId !== 'string' || !item.conversationId.startsWith('conv-') || !Array.isArray(item.turns)) continue;
+        if (item.projectId && !projects.some(project => project.id === item.projectId)) continue;
+        const turns = item.turns.filter(turn => turn && ['user', 'assistant', 'switch'].includes(turn.role) && typeof turn.text === 'string' && (turn.role !== 'assistant' || typeof turn.agent?.id === 'string' && typeof turn.agent?.name === 'string')).slice(-150);
+        const chat = { conversationId: item.conversationId, activeAgentId: typeof item.activeAgentId === 'string' ? item.activeAgentId : VANISH_DEFAULT_AGENT_ID, projectId: item.projectId || '', title: typeof item.title === 'string' ? item.title.slice(0, 80) : 'Agent 对话', draft: typeof item.draft === 'string' ? item.draft : '', model: ['GPT Luna', 'GLM-5.3 Flash'].includes(item.model) ? item.model : '', turns, running: false };
+        if (item.running) chat.turns.push({ role: 'switch', text: '上一轮执行已因页面刷新中断，可重新发送消息' });
+        workbenchAgentChats.set(chat.conversationId, chat);
+        let row = [...historyList.querySelectorAll('.history-row')].find(node => node.dataset.conversationId === chat.conversationId);
+        if (!row) {
+          row = document.createElement('div'); row.className = 'history-row'; row.setAttribute('role', 'button'); row.tabIndex = 0;
+          row.dataset.conversationId = chat.conversationId; row.dataset.historyState = chat.turns.length ? 'agent-chat' : 'empty'; row.dataset.historyOrder = String(Date.now());
+          if (chat.projectId) row.dataset.projectId = chat.projectId;
+          row.innerHTML = `<span class="history-title">${escapeHtml(chat.title)}</span><button class="history-more" type="button" aria-label="对话更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>`;
+          historyList.append(row);
+        }
+        updateWorkbenchAgentHistory(chat, row);
+      }
+    }
+    document.getElementById('composerAgentMenuButton').addEventListener('click', openComposerAgentPicker);
+    document.getElementById('composerAgentTabName').addEventListener('click', openComposerAgentPicker);
+    document.getElementById('composerAgentRemove').addEventListener('click', () => selectWorkbenchAgent(VANISH_DEFAULT_AGENT_ID));
+    document.getElementById('composerAgentPickerClose').addEventListener('click', () => closeComposerAgentPicker(true));
+    document.getElementById('composerAgentSearch').addEventListener('input', renderComposerAgentOptions);
+    document.getElementById('composerAgentOptions').addEventListener('click', event => {
+      const button = event.target.closest('[data-select-workbench-agent]');
+      if (button) selectWorkbenchAgent(button.dataset.selectWorkbenchAgent);
+    });
+    document.getElementById('composerAgentManage').addEventListener('click', () => { captureWorkbenchAgentDraft(); closeOverlays(); openAgentManagement(); });
+    document.getElementById('composerAgentPicker').addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeComposerAgentPicker(true); return; }
+      const options = [...document.getElementById('composerAgentOptions').querySelectorAll('button')];
+      const index = options.indexOf(document.activeElement);
+      if (['ArrowDown', 'ArrowUp'].includes(event.key) && options.length) { event.preventDefault(); options[(index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length].focus(); }
+      if (event.key === 'Enter' && document.activeElement.id === 'composerAgentSearch' && options.length) { event.preventDefault(); options[0].click(); }
+    });
+    composerInput.addEventListener('input', () => {
+      const chat = activeWorkbenchAgentChat();
+      if (chat && !activeVanishConversationKind && !sharedSnapshotMode) chat.draft = composerInput.textContent;
+    });
+    window.addEventListener('pagehide', captureWorkbenchAgentDraft);
+
+
     function slashSuggestionGroups() {
       const query = currentMentionQuery.trim().toLocaleLowerCase();
       return [
-        ...(AGENT_MANAGEMENT_ENABLED ? [{ label: 'Agent', items: vanishAgents.filter(agent => isVanishAgentConfigured(agent)).map(agent => ['agent', agent.name, resolveVanishAgentConfig(agent).description, 'Agent', agent.id]) }] : []),
         { label: 'Skill', items: suggestions['/'] }
       ].map(group => ({ ...group, items: group.items.filter(item => mentionMatches(query, item)) })).filter(group => group.items.length);
     }
@@ -14192,9 +14642,9 @@
       const groups = slashSuggestionGroups();
       const count = groups.reduce((total, group) => total + group.items.length, 0);
       suggestPop.style.setProperty('--suggest-natural-height', `${Math.min(336, 34 + groups.length * 28 + count * 42) || 108}px`);
-      suggestHead.innerHTML = '<strong style="color:#595959">Agent 与 Skill</strong><span style="margin-left:auto">输入名称搜索</span>';
+      suggestHead.innerHTML = '<strong style="color:#595959">Skill</strong><span style="margin-left:auto">输入名称搜索</span>';
       let index = 0;
-      suggestRows.innerHTML = groups.length ? groups.map(group => `<div role="group" aria-label="${group.label}"><div class="slash-group-title">${group.label}</div>${group.items.map(([type, title, description, label, id]) => `<div class="suggest-row ${index++ === 0 ? 'active' : ''}" role="option" aria-selected="${index === 1}" aria-label="${escapeHtml(`${title}，${label}`)}" data-suggestion="${escapeHtml(title)}" data-suggestion-type="${type}" data-suggestion-id="${escapeHtml(id)}" title="${escapeHtml(description)}">${icons[type]}<div class="suggest-title"><strong>${escapeHtml(title)}</strong></div><div class="suggest-space">${label}</div></div>`).join('')}</div>`).join('') : '<div class="slash-empty">没有匹配的 Agent 或 Skill</div>';
+      suggestRows.innerHTML = groups.length ? groups.map(group => `<div role="group" aria-label="${group.label}"><div class="slash-group-title">${group.label}</div>${group.items.map(([type, title, description, label, id]) => `<div class="suggest-row ${index++ === 0 ? 'active' : ''}" role="option" aria-selected="${index === 1}" aria-label="${escapeHtml(`${title}，${label}`)}" data-suggestion="${escapeHtml(title)}" data-suggestion-type="${type}" data-suggestion-id="${escapeHtml(id)}" title="${escapeHtml(description)}">${icons[type]}<div class="suggest-title"><strong>${escapeHtml(title)}</strong></div><div class="suggest-space">${label}</div></div>`).join('')}</div>`).join('') : '<div class="slash-empty">没有匹配的 Skill</div>';
       if (!groups.length) suggestPop.style.setProperty('--suggest-natural-height', '108px');
     }
     function openSuggest(kind) {
@@ -14443,19 +14893,49 @@
       return new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric' }).format(new Date(timestamp));
     }
 
+    function conversationSourceFlags(row) {
+      const data = row.dataset;
+      const vanish = Boolean(data.vanishKind || data.vanishConversationId || ['vanish-agent', 'vanish-group'].includes(data.historyState));
+      const automation = data.automationConversation === 'true' || Boolean(data.automationId);
+      return {
+        normal: !vanish && !automation,
+        vanish,
+        automation
+      };
+    }
+
+    function filterProjectConversationRows(rows, source = projectConversationSourceFilter) {
+      return rows.filter(row => source === 'all' || Boolean(conversationSourceFlags(row)[source]));
+    }
+
+    function renderConversationSourceBadges(row) {
+      const source = conversationSourceFlags(row);
+      return `${source.normal ? '<span class="history-vanish-badge" aria-label="普通对话">普通对话</span>' : ''}${source.vanish ? '<span class="history-vanish-badge" aria-label="Vanish 来源对话">Vanish</span>' : ''}${source.automation ? '<span class="history-vanish-badge project-conversation-task-badge" aria-label="由定时任务创建" title="由定时任务创建"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>定时任务</span>' : ''}`;
+    }
+
+    function setProjectConversationFilter(source) {
+      projectConversationSourceFilter = ['all', 'normal', 'vanish', 'automation'].includes(source) ? source : 'all';
+      renderProjectConversations();
+    }
+
     function renderProjectConversations() {
       if (!currentProjectDetailId) return;
-      const rows = orderedConversationRows(projectRows(currentProjectDetailId));
+      document.querySelectorAll('[data-project-conversation-filter]').forEach(button => {
+        const active = button.dataset.projectConversationFilter === projectConversationSourceFilter;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      const rows = orderedConversationRows(filterProjectConversationRows(projectRows(currentProjectDetailId)));
       projectConversationList.innerHTML = rows.length ? rows.map(row => {
         const title = row.querySelector('.history-title')?.textContent.trim() || '未命名对话';
         const pinned = row.classList.contains('pinned');
         const state = row.dataset.historyState === 'empty' ? '等待首条消息' : '最近更新';
         return `<article class="project-conversation-row" data-project-conversation="${escapeProjectHtml(row.dataset.conversationId || '')}" tabindex="0" role="button" aria-label="打开对话 ${escapeProjectHtml(title)}">
           <span class="project-conversation-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg></span>
-          <span class="project-conversation-copy"><span class="project-conversation-name">${escapeProjectHtml(title)}</span><span class="project-conversation-meta">${state}</span></span>
+          <span class="project-conversation-copy"><span class="project-conversation-title-line"><span class="project-conversation-name">${escapeProjectHtml(title)}</span><span class="project-conversation-sources">${renderConversationSourceBadges(row)}</span></span><span class="project-conversation-meta">${state}</span></span>
           ${pinned ? '<span class="project-conversation-pin" aria-label="全局置顶" title="全局置顶"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M6 3h12l-2 6v4l2 2H6l2-2V9Z"/></svg></span>' : ''}
         </article>`;
-      }).join('') : '<div class="project-empty-inline">此项目还没有对话，点击右上角“新建对话”开始。</div>';
+      }).join('') : `<div class="project-empty-inline">${projectConversationSourceFilter === 'normal' ? '此项目暂无普通对话。' : projectConversationSourceFilter === 'vanish' ? '此项目暂无 Vanish 来源的对话。' : projectConversationSourceFilter === 'automation' ? '此项目暂无定时任务创建的对话。' : '此项目还没有对话，点击右上角“新建对话”开始。'}</div>`;
     }
 
     function assetPath(itemId, projectId = currentProjectDetailId) {
@@ -14775,6 +15255,107 @@
       syncProjectAssetSelection();
     }
 
+    function readProjectVanishConnections() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROJECT_VANISH_CONNECTIONS_KEY));
+        if (!Array.isArray(saved)) return [];
+        const seen = new Set();
+        return saved.filter(item => item && ['id', 'vanishProjectId', 'botId', 'botName'].every(key => typeof item[key] === 'string' && item[key].trim()) && !seen.has(item.botId) && seen.add(item.botId)).map(item => ({
+          id: item.id.slice(0, 100), agentId: VANISH_DEFAULT_AGENT_ID,
+          vanishProjectId: item.vanishProjectId.slice(0, 100), botId: item.botId.slice(0, 300),
+          botName: item.botName.slice(0, 300), name: item.botName.slice(0, 300),
+          visibility: ['PRIVATE', 'PUBLIC'].includes(item.visibility) ? item.visibility : ''
+        }));
+      } catch (error) { return []; }
+    }
+
+    function saveProjectVanishConnections() {
+      try { localStorage.setItem(PROJECT_VANISH_CONNECTIONS_KEY, JSON.stringify(projectVanishConnections)); return true; }
+      catch (error) { showToast('连接保存失败，请重试'); return false; }
+    }
+
+    function projectVanishBindings(projectId) {
+      return connectedVanishAgents().filter(item => item.vanishProjectId === projectId);
+    }
+
+    function resetProjectVanishAuth(projectId = '') {
+      clearTimeout(projectVanishExpiryTimer);
+      const tokenInput = document.getElementById('projectVanishToken');
+      if (tokenInput) tokenInput.value = '';
+      projectVanishAuth = projectId ? { projectId, method: 'qr', stage: 'waiting', expiresAt: Date.now() + 10 * 60 * 1000 } : null;
+      if (projectId) projectVanishExpiryTimer = setTimeout(() => {
+        if (projectVanishAuth?.projectId !== projectId) return;
+        projectVanishAuth.stage = 'expired';
+        if (currentProjectDetailId === projectId && activeProjectDetailTab === 'vanish') renderProjectVanish();
+      }, 10 * 60 * 1000);
+    }
+
+    function renderProjectVanish() {
+      const panel = document.getElementById('projectVanishPanel');
+      const project = projects.find(item => item.id === currentProjectDetailId);
+      if (!project) { panel.replaceChildren(); return; }
+      const bindings = projectVanishBindings(project.id);
+      if (bindings.length) {
+        resetProjectVanishAuth();
+        panel.innerHTML = `<ul class="vz-im-list project-vz-connections" aria-label="本项目已连接的智员">${bindings.map(binding => renderVanishConnectionRow(binding, true)).join('')}</ul>`;
+        return;
+      }
+      if (projectVanishAuth?.projectId !== project.id) resetProjectVanishAuth(project.id);
+      const auth = projectVanishAuth;
+      if (Date.now() >= auth.expiresAt) auth.stage = 'expired';
+      panel.innerHTML = `<div class="project-vz-authorization"><header class="project-vz-auth-heading"><h2>连接 Vanish 智员</h2><p>连接后，可在 Vanish 中使用当前项目的资料</p></header><div class="vz-auth-tabs" role="tablist" aria-label="智员连接方式"><button class="vz-auth-tab" id="projectVanishQrTab" type="button" role="tab" data-project-vz-auth="qr" aria-controls="projectVanishAuthContent" aria-selected="${auth.method === 'qr'}" tabindex="${auth.method === 'qr' ? 0 : -1}">扫码授权</button><button class="vz-auth-tab" id="projectVanishTokenTab" type="button" role="tab" data-project-vz-auth="token" aria-controls="projectVanishAuthContent" aria-selected="${auth.method === 'token'}" tabindex="${auth.method === 'token' ? 0 : -1}">粘贴 Token</button></div><div id="projectVanishAuthContent" role="tabpanel" aria-labelledby="${auth.method === 'qr' ? 'projectVanishQrTab' : 'projectVanishTokenTab'}">${auth.method === 'qr' ? `<div class="vz-qr-panel"><div class="vz-qr ${auth.stage === 'expired' ? 'expired' : ''}" data-project-vz-qr>${vzIcon('qr')}</div><p>${auth.stage === 'expired' ? '二维码已过期' : '使用 Vanish 扫码授权'}</p>${auth.stage === 'expired' ? '<button class="project-secondary project-vz-refresh" type="button" data-project-vz-refresh>重新生成二维码</button>' : '<span class="project-vz-qr-note">二维码有效期 10 分钟</span>'}</div>` : '<form class="project-vz-token-form" id="projectVanishTokenForm"><label class="vz-field" for="projectVanishToken"><span>connectionToken</span><input class="vz-input" id="projectVanishToken" type="password" placeholder="粘贴智员连接令牌" autocomplete="off" required minlength="8"></label><p class="vz-dialog-status" id="projectVanishTokenStatus" role="status" aria-live="polite"></p><button class="project-primary" id="projectVanishTokenConnect" type="submit" disabled>连接</button></form>'}</div></div>`;
+    }
+
+    function completeProjectVanishConnection(projectId) {
+      const project = projects.find(item => item.id === projectId);
+      if (!project || projectVanishBindings(projectId).length) return false;
+      const binding = { id: `project-vz-${projectId}`, agentId: VANISH_DEFAULT_AGENT_ID, vanishProjectId: projectId, botId: `demo-project-bot-${projectId}`, botName: `${project.name}智员`, name: `${project.name}智员`, visibility: 'PRIVATE' };
+      projectVanishConnections.push(binding);
+      if (!saveProjectVanishConnections()) { projectVanishConnections.pop(); return false; }
+      resetProjectVanishAuth();
+      syncVanishImCapability(); updatePluginCards(); refreshVanishImSection();
+      if (currentProjectDetailId === projectId && activeProjectDetailTab === 'vanish') {
+        renderProjectVanish();
+        document.querySelector('#projectVanishPanel [data-project-vz-disconnect]')?.focus();
+      }
+      refreshVanishImProfile(binding.botId);
+      showToast('Vanish 智员已连接');
+      return true;
+    }
+
+    function disconnectProjectVanishConnection(botId) {
+      const index = projectVanishConnections.findIndex(item => item.botId === botId);
+      if (index >= 0) {
+        const [binding] = projectVanishConnections.splice(index, 1);
+        if (!saveProjectVanishConnections()) { projectVanishConnections.splice(index, 0, binding); return; }
+        vanishImProfileRequests.set(botId, (vanishImProfileRequests.get(botId) || 0) + 1);
+        vanishImProfiles.delete(botId);
+        refreshVanishImSection(); syncVanishImCapability(); updatePluginCards();
+        showToast('Vanish 智员已断开');
+      } else disconnectVanishBot(botId);
+      renderProjectVanish();
+      document.querySelector('#projectVanishPanel [data-project-vz-auth="qr"]')?.focus();
+    }
+
+    function openProjectVanishTab(projectId) {
+      if (!projects.some(project => project.id === projectId)) return false;
+      closePluginDetail();
+      openProjectManager(projectId);
+      setProjectDetailTab('vanish');
+      requestAnimationFrame(() => document.querySelector('[data-project-detail-tab="vanish"]')?.focus());
+      return true;
+    }
+
+    function viewProjectVanishConnection(botId) {
+      const binding = connectedVanishAgents().find(item => item.botId === botId);
+      if (!binding) return;
+      if (!projects.some(project => project.id === binding.vanishProjectId)) {
+        closePluginDetail();
+        openProjectManager(); showToast('该历史连接未关联可用项目，请从项目的智员页签重新连接'); return;
+      }
+      openProjectVanishTab(binding.vanishProjectId);
+    }
+
     function renderProjectAutomations() {
       if (!currentProjectDetailId) return;
       const tasks = automationTasks.filter(task => task.location === currentProjectDetailId);
@@ -14798,7 +15379,8 @@
       closeAutomationTaskMenus();
       closeAssetContextMenu();
       finishAssetDrag();
-      activeProjectDetailTab = ['conversations', 'assets', 'instructions', 'automations'].includes(tabName) ? tabName : 'assets';
+      if (tabName !== 'vanish') resetProjectVanishAuth();
+      activeProjectDetailTab = ['conversations', 'assets', 'instructions', 'automations', 'vanish'].includes(tabName) ? tabName : 'assets';
       projectDetailTabs.forEach(tab => {
         const active = tab.dataset.projectDetailTab === activeProjectDetailTab;
         tab.classList.toggle('active', active);
@@ -14809,11 +15391,13 @@
       if (activeProjectDetailTab === 'conversations') renderProjectConversations();
       if (activeProjectDetailTab === 'assets') renderProjectAssets();
       if (activeProjectDetailTab === 'automations') renderProjectAutomations();
+      if (activeProjectDetailTab === 'vanish') renderProjectVanish();
     }
 
     function openProjectDetail(projectId, tabName = 'assets') {
       const project = projects.find(item => item.id === projectId);
       if (!project) return;
+      if (currentProjectDetailId !== project.id) projectConversationSourceFilter = 'all';
       currentProjectDetailId = project.id;
       currentAssetFolderId = '';
       selectedAssetId = '';
@@ -14835,6 +15419,7 @@
     }
 
     function closeProjectDetail() {
+      resetProjectVanishAuth();
       closeAutomationTaskMenus();
       closeAssetContextMenu();
       finishAssetDrag();
@@ -14904,6 +15489,7 @@
     }
 
     function exitProjectManager() {
+      resetProjectVanishAuth();
       workspace.classList.remove('project-mode');
       projectsBtn.classList.remove('active');
     }
@@ -14944,7 +15530,7 @@
       row.className = 'history-row';
       row.dataset.historyState = 'empty';
       row.dataset.historyOrder = String(Date.now());
-      row.dataset.conversationId = `conv-${Date.now().toString(36)}`;
+      row.dataset.conversationId = `conv-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
       if (projectId) row.dataset.projectId = projectId;
       row.innerHTML = '<svg class="history-pin-indicator" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14"/><path d="M6 3h12l-2 6v4l2 2H6l2-2V9Z"/></svg><span class="history-title" role="button" tabindex="0">新对话</span><span class="history-input-badge" hidden>待输入</span><button class="history-more" type="button" aria-label="新对话的更多操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>';
       historyList.append(row);
@@ -15482,6 +16068,7 @@
     }
 
     function closeOverlays() {
+      closeComposerAgentPicker();
       suggestPop.classList.remove('open');
       mentionResultScope = null;
       mentionResultScopeLabel = '';
@@ -15655,6 +16242,8 @@
 
     plusBtn.addEventListener('click', event => {
       event.stopPropagation();
+      closeComposerAgentPicker();
+      syncWorkbenchAgentUi();
       plusMenu.classList.toggle('open');
       suggestPop.classList.remove('open');
       closeModelMenu();
@@ -16074,6 +16663,17 @@
       if (event.target === pluginDetailOverlay) closePluginDetail();
     });
     pluginDetailOverlay.addEventListener('change', event => {
+      if (event.target.matches('[data-vz-bot-project]')) {
+        const agent = vanishAgents.find(item => item.id === event.target.dataset.vzBotProject && !item.deletedAt);
+        if (!agent || !agent.botId) return;
+        const projectId = event.target.value;
+        if (projectId && !projects.some(project => project.id === projectId)) return;
+        agent.vanishProjectId = projectId; agent.projectIds = [];
+        if (vanishEditorDraft?.id === agent.id) { vanishEditorDraft.vanishProjectId = projectId; vanishEditorDraft.projectIds = []; const select = document.getElementById('vzKnowledgeProject'); if (select) select.value = projectId; cacheVanishDraft(); }
+        saveVanishAgentState();
+        showToast(projectId ? '已更新此智员的资料来源' : '已清除此智员的固定资料来源');
+        return;
+      }
       if (activePluginId === 'seatable' && event.target.matches('[data-st-skill]')) {
         pluginState.seatable.skillEnabled = event.target.checked;
         syncSeatableCapabilities();
@@ -16412,6 +17012,7 @@
       if (sharedSnapshotMode) return;
       const text = composerInput.textContent.trim();
       if (activeVanishConversationKind) { submitVanishWorkbenchMessage(text); return; }
+      if (canSwitchWorkbenchAgent() && activeWorkbenchAgentChat()) { submitWorkbenchAgentMessage(text); return; }
       if (currentConversationState === 'seatable-connect') {
         if (!text) { showToast('请输入内容'); composerInput.focus(); return; }
         composerInput.textContent = ''; continueSeatableChat(text); return;
@@ -16468,6 +17069,7 @@
         submitSourceFinderMessage(text);
         return;
       }
+      if (submitWorkbenchAgentMessage(text)) return;
       appendComposerMessage();
       lockConversationLocation(text);
       composerInput.innerHTML = '';
@@ -16960,15 +17562,23 @@
       const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(date).map(part => [part.type, part.value]));
       return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
     }
+    function renderVanishCompletion(message) {
+      const duration = Number.isFinite(message.durationSeconds) && message.durationSeconds >= 0 ? `${message.durationSeconds}s` : '';
+      const steps = Array.isArray(message.runSteps) && message.runSteps.length ? message.runSteps : ['已生成本轮回复'];
+      return `<details class="vz-chat-run"><summary aria-label="已完成${duration ? `，耗时 ${duration}` : ''}，查看处理过程"><svg class="icon vz-chat-run-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>已完成</span>${duration ? `<span class="vz-chat-run-duration">${escapeHtml(duration)}</span>` : ''}<span class="vz-chat-run-chevron" aria-hidden="true"></span></summary><ol class="vz-chat-run-steps">${steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></details>`;
+    }
+
     function renderVanishChatMessage(message) {
       const outbound = message.direction === 'outbound', workbench = message.origin === 'workbench';
       const sender = message.sender || {};
       const name = sender.displayName || sender.userCode || (outbound ? '数据部助手' : '未知发送人');
       const time = formatVanishMessageTime(message.sentAt);
       const body = escapeHtml(message.content).replaceAll('\n', '<br>');
-      const avatar = outbound ? '<img class="vz-chat-agent-avatar" src="../images/logo.jpg" alt="数据部 Agent 的头像">' : '';
-      const content = `<header class="vz-chat-author"><strong>${escapeHtml(name)}</strong></header>${outbound ? `<div class="bubble ai">${body}</div>` : `<div class="user-message"><div class="bubble user">${body}</div></div>`}${time ? `<footer class="vz-chat-meta"><time datetime="${escapeHtml(message.sentAt)}">${time}</time></footer>` : ''}`;
-      return `<article class="vz-chat-turn ${outbound ? 'outbound' : 'inbound'}" data-vz-message-id="${escapeHtml(message.messageId)}" data-vz-sender-code="${escapeHtml(sender.userCode || sender.agentBotId || '')}" data-message-origin="${workbench ? 'workbench' : 'vanish'}" aria-label="${escapeHtml(name)}的消息">${outbound ? `${avatar}<div class="vz-chat-reply-content">${content}</div>` : content}</article>`;
+      const botId = String(sender.agentBotId || '').replace(/^workbench:/, '');
+      const botProfile = { avatar: sender.avatar || vanishImProfiles.get(botId)?.profile?.avatar || '' };
+      const avatar = outbound ? `<span class="vz-chat-agent-avatar">${renderVanishBotAvatar(botProfile, name)}</span>` : '';
+      const content = `<header class="vz-chat-author"><strong>${escapeHtml(name)}</strong></header>${outbound ? renderVanishCompletion(message) : ''}${outbound ? `<div class="bubble ai">${body}</div>` : `<div class="user-message"><div class="bubble user">${body}</div></div>`}${time ? `<footer class="vz-chat-meta"><time datetime="${escapeHtml(message.sentAt)}">${time}</time></footer>` : ''}`;
+      return `<article class="vz-chat-turn ${outbound ? 'outbound' : 'inbound'}" data-vz-message-id="${escapeHtml(message.messageId)}" data-vz-sender-code="${escapeHtml(sender.userCode || sender.agentBotId || '')}" data-message-origin="${workbench ? 'workbench' : 'vanish'}" aria-label="${escapeHtml(name)}的消息">${avatar}${content}</article>`;
     }
     function vanishWorkbenchConversationKey(session) {
       return `${session.agentBotId || 'bot-data-department'}:${session.conversation.conversationId}`;
@@ -16985,7 +17595,7 @@
         : '收到，我会结合前面的对话继续处理。你可以补充资料，或说明希望输出的内容与格式。';
       const exchange = [
         { messageId: `${id}-user`, direction: 'inbound', origin: 'workbench', sender: { userCode: 'workbench-user', displayName }, sentAt: stamp, content: text },
-        { messageId: `${id}-assistant`, direction: 'outbound', origin: 'workbench', sender: { agentBotId: `workbench:${session.agentBotId || 'bot-data-department'}`, displayName: '数据部助手' }, sentAt: stamp, content: reply }
+        { messageId: `${id}-assistant`, direction: 'outbound', origin: 'workbench', sender: { agentBotId: `workbench:${session.agentBotId || 'bot-data-department'}`, displayName: '数据部助手' }, sentAt: new Date(now + 4000).toISOString(), durationSeconds: 4, runSteps: ['结合当前会话内容', '整理并生成回复'], content: reply }
       ];
       vanishWorkbenchMessages.set(key, [...local, ...exchange]);
       return exchange;
@@ -17122,6 +17732,7 @@
     }
 
     function openHistoryRow(row) {
+      captureWorkbenchAgentDraft();
       clearVanishConversation();
       exitSharedSnapshot();
       exitProjectManager();
@@ -17135,6 +17746,7 @@
       activateHistoryRow(row);
       const state = row.dataset.historyState;
       setCurrentConversation(row);
+      if (restoreWorkbenchAgentConversation(row)) return;
       if (state === 'empty') {
         loadEmptyConversation();
       } else if (state === 'seatable-connect') {
@@ -17154,7 +17766,7 @@
       } else if (state === 'planning-summary') {
         loadPlanningSummaryConversation();
       } else if (state === 'vanish-agent' || state === 'vanish-group') {
-        loadVanishConversation(state === 'vanish-group' ? 'group' : 'direct');
+        loadVanishConversation(row.dataset.vanishKind || (state === 'vanish-group' ? 'group' : 'direct'));
       } else {
         conversationTitle.textContent = row.querySelector('.history-title')?.textContent.trim() || '问答';
         closeOverlays();
@@ -17500,6 +18112,7 @@
       const row = pendingDeleteHistoryRow;
       const wasActive = row.classList.contains('active');
       const deletedName = row.querySelector('.history-title')?.textContent.trim() || '问答';
+      removeWorkbenchAgentConversation(row.dataset.conversationId);
       closeDeleteHistoryConfirm();
       row.remove();
       updateHistoryCount();
@@ -17701,8 +18314,16 @@
       if (!project) return;
       const rows = projectRows(project.id);
       const count = rows.length;
+      rows.forEach(row => removeWorkbenchAgentConversation(row.dataset.conversationId));
       rows.forEach(row => row.remove());
       projectAssets = projectAssets.filter(item => item.projectId !== project.id);
+      projectVanishBindings(project.id).forEach(binding => {
+        vanishImProfileRequests.set(binding.botId, (vanishImProfileRequests.get(binding.botId) || 0) + 1);
+        vanishImProfiles.delete(binding.botId);
+      });
+      projectVanishConnections = projectVanishConnections.filter(binding => binding.vanishProjectId !== project.id);
+      vanishAgents.filter(agent => agent.vanishProjectId === project.id).forEach(agent => Object.assign(agent, { botId: '', botName: '', visibility: '', vanishProjectId: '' }));
+      saveProjectVanishConnections(); saveVanishAgentState(); refreshVanishImSection();
       automationTasks.forEach(task => { if (task.location === project.id) task.location = 'conversation'; });
       projects = projects.filter(item => item.id !== project.id);
       saveProjectOrder();
@@ -17716,7 +18337,60 @@
 
     projectDetailBack.addEventListener('click', closeProjectDetail);
     projectDetailNewChat.addEventListener('click', () => createEmptyConversation(currentProjectDetailId || ''));
+    document.querySelectorAll('[data-project-conversation-filter]').forEach(button => button.addEventListener('click', () => setProjectConversationFilter(button.dataset.projectConversationFilter)));
     projectDetailTabs.forEach(tab => tab.addEventListener('click', () => setProjectDetailTab(tab.dataset.projectDetailTab)));
+    projectDetailTabs.forEach(tab => tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const tabs = [...projectDetailTabs], index = tabs.indexOf(tab);
+      const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      setProjectDetailTab(next.dataset.projectDetailTab); next.focus();
+    }));
+    const projectVanishPanel = document.getElementById('projectVanishPanel');
+    projectVanishPanel.addEventListener('error', handleVanishAvatarError, true);
+    projectVanishPanel.addEventListener('click', event => {
+      const retry = event.target.closest('[data-vz-action="im-profile-retry"]');
+      if (retry) {
+        const projectId = currentProjectDetailId;
+        refreshVanishImProfile(retry.dataset.vzId).then(() => {
+          if (currentProjectDetailId === projectId && activeProjectDetailTab === 'vanish') renderProjectVanish();
+        });
+        return;
+      }
+      const method = event.target.closest('[data-project-vz-auth]');
+      if (method && projectVanishAuth) {
+        projectVanishAuth.method = method.dataset.projectVzAuth;
+        renderProjectVanish();
+        projectVanishPanel.querySelector(`[data-project-vz-auth="${projectVanishAuth.method}"]`)?.focus();
+        return;
+      }
+      if (event.target.closest('[data-project-vz-refresh]')) { resetProjectVanishAuth(currentProjectDetailId); renderProjectVanish(); projectVanishPanel.querySelector('[data-project-vz-auth="qr"]')?.focus(); }
+      const disconnect = event.target.closest('[data-project-vz-disconnect]');
+      if (disconnect && projectVanishBindings(currentProjectDetailId).some(binding => binding.botId === disconnect.dataset.projectVzDisconnect)) disconnectProjectVanishConnection(disconnect.dataset.projectVzDisconnect);
+    });
+    projectVanishPanel.addEventListener('keydown', event => {
+      if (!event.target.matches('[data-project-vz-auth]') || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const method = event.key === 'Home' ? 'qr' : event.key === 'End' ? 'token' : projectVanishAuth.method === 'qr' ? 'token' : 'qr';
+      projectVanishPanel.querySelector(`[data-project-vz-auth="${method}"]`)?.click();
+    });
+    projectVanishPanel.addEventListener('input', event => {
+      if (event.target.id === 'projectVanishToken') document.getElementById('projectVanishTokenConnect').disabled = event.target.value.trim().length < 8;
+    });
+    projectVanishPanel.addEventListener('submit', event => {
+      if (event.target.id !== 'projectVanishTokenForm') return;
+      event.preventDefault();
+      const input = document.getElementById('projectVanishToken');
+      if (input.value.trim().length < 8) { document.getElementById('projectVanishTokenStatus').textContent = '请填写有效的连接令牌。'; input.focus(); return; }
+      input.value = '';
+      // Local authorization demo, matching the existing Agent connector; no token is stored or sent.
+      document.getElementById('projectVanishTokenConnect').disabled = true;
+      completeProjectVanishConnection(currentProjectDetailId);
+    });
+    projectVanishPanel.addEventListener('dblclick', event => {
+      if (!event.target.closest('[data-project-vz-qr]') || projectVanishAuth?.stage !== 'waiting') return;
+      completeProjectVanishConnection(currentProjectDetailId);
+    });
     projectConversationList.addEventListener('click', event => {
       const item = event.target.closest('[data-project-conversation]');
       if (!item) return;
@@ -18355,6 +19029,8 @@
       if (!event.target.closest('.composer, .automation-prompt-box, #projectInstructionEditor, #suggestPop, .creation-split')) closeOverlays();
     });
 
+    restoreWorkbenchAgentChats();
+    seedProjectConversationPreviews();
     renderProjectSidebar();
     renderProjectGrid('');
     renderAutomationTasks();
@@ -18372,13 +19048,15 @@
     if (!initializeSharedSnapshot() && !initializePlanningLaunch()) openHistoryRow(initialConversationRow);
     const vanishPreviewParams = new URLSearchParams(window.location.search);
     const requestedVanishChat = vanishPreviewParams.get('vanishChat');
-    if (!sharedSnapshotMode && vanishPreviewParams.get('seatableChat') === 'connect') {
+    if (!sharedSnapshotMode && vanishPreviewParams.get('agentChat') === '1') {
+      createEmptyConversation('');
+    } else if (!sharedSnapshotMode && vanishPreviewParams.get('seatableChat') === 'connect') {
       openHistoryRow(historyList.querySelector('[data-conversation-id="conv-seatable-connection-demo"]'));
     } else if (!sharedSnapshotMode && ['agent', 'automation'].includes(vanishPreviewParams.get('create'))) {
       startCreationChat(vanishPreviewParams.get('create'));
     } else if (!sharedSnapshotMode && vanishPreviewParams.get('view') === 'automations') {
       openAutomationManager();
-    } else if (!sharedSnapshotMode && ['direct', 'group'].includes(requestedVanishChat)) {
+    } else if (!sharedSnapshotMode && Object.hasOwn(vanishConversationPreviews, requestedVanishChat || '')) {
       const row = historyList.querySelector(`[data-vanish-kind="${requestedVanishChat}"]`);
       if (row) openHistoryRow(row);
     } else if (!sharedSnapshotMode && (vanishPreviewParams.get('settings') === 'agents' || (vanishPreviewParams.get('plugin') === 'vanish' && vanishPreviewParams.get('tab') === 'agents'))) {
