@@ -5841,6 +5841,8 @@
     .plugin-brand-icon.vanish img { width: 100%; height: 100%; }
     .plugin-brand-icon.seatable { background: transparent; }
     .plugin-brand-icon.seatable img { width: 40px; height: 40px; }
+    .plugin-brand-icon.jira, .plugin-brand-icon.confluence { background: transparent; }
+    .plugin-brand-icon.jira img, .plugin-brand-icon.confluence img { width: 32px; height: 32px; }
     .plugin-brand-icon.atlassian { border: 0; background: transparent; }
     .plugin-brand-icon.atlassian img { width: 32px; height: 32px; }
     .plugin-brand-icon.foxmail { position: relative; background: transparent; }
@@ -6126,15 +6128,15 @@
     .plugin-detail-overlay[data-plugin="vanish"] .plugin-manual-link { font-size: 12px; min-height: 32px; }
     .plugin-detail-overlay[data-plugin="vanish"] .plugin-drawer-close { width: 32px; height: 32px; }
     /* SeaTable uses the same centered settings dialog, with room for a Base list. */
-    .plugin-detail-overlay[data-plugin="seatable"] { inset: 0; align-items: center; justify-content: center; background: rgba(0,0,0,.22); padding: 24px; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-detail-drawer { width: 760px; max-width: 100%; height: auto; max-height: calc(100dvh - 48px); border: 1px solid #e8e8e8; border-radius: 12px; box-shadow: 0 12px 36px #00000020; animation: none; overflow: hidden; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-drawer-header { min-height: 64px; grid-template-columns: 34px minmax(0,1fr) auto 32px; padding: 12px 24px; gap: 10px; flex: none; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-brand-icon { width: 34px; height: 34px; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-brand-icon img { width: 32px; height: 32px; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-drawer-title { font-size: 16px; color: #262626; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-manual-link { font-size: 12px; min-height: 32px; color: #595959; font-weight: 400; padding-inline: 6px; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-drawer-close { width: 32px; height: 32px; }
-    .plugin-detail-overlay[data-plugin="seatable"] .plugin-drawer-body { padding: 22px 24px 24px; overscroll-behavior: contain; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) { inset: 0; align-items: center; justify-content: center; background: rgba(0,0,0,.22); padding: 24px; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-detail-drawer { width: 760px; max-width: 100%; height: auto; max-height: calc(100dvh - 48px); border: 1px solid #e8e8e8; border-radius: 12px; box-shadow: 0 12px 36px #00000020; animation: none; overflow: hidden; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-drawer-header { min-height: 64px; grid-template-columns: 34px minmax(0,1fr) auto 32px; padding: 12px 24px; gap: 10px; flex: none; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-brand-icon { width: 34px; height: 34px; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-brand-icon img { width: 32px; height: 32px; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-drawer-title { font-size: 16px; color: #262626; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-manual-link { font-size: 12px; min-height: 32px; color: #595959; font-weight: 400; padding-inline: 6px; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-drawer-close { width: 32px; height: 32px; }
+    .plugin-detail-overlay:is([data-plugin="seatable"], [data-plugin="jira"], [data-plugin="confluence"]) .plugin-drawer-body { padding: 22px 24px 24px; overscroll-behavior: contain; }
     .st-settings { color: #262626; font-size: 13px; line-height: 1.5; }
     .st-settings [hidden] { display: none !important; }
     .st-settings h3, .st-settings h4, .st-settings p { margin: 0; }
@@ -6153,6 +6155,9 @@
     .st-field { display: block; min-width: 0; }
     .st-field > span { display: block; margin-bottom: 6px; font-size: 12px; color: #595959; }
     .st-input-shell { position: relative; display: flex; align-items: center; }
+    .hexin-token-row { display: flex; align-items: center; gap: 12px; }
+    .hexin-token-row .st-input-shell { flex: 1; min-width: 0; }
+    .hexin-token-row > .plugin-button { flex: none; height: 40px; padding-inline: 16px; }
     .st-settings .plugin-input { height: 40px; border-color: #dedede; border-radius: 7px; color: #262626; background: #fff; font-size: 13px; }
     .st-settings .plugin-input::placeholder { color: #a3a3a3; }
     .st-settings .plugin-input:focus { border-color: #8c8c8c; outline: 2px solid #2626260d; }
@@ -7794,15 +7799,26 @@
                   <p class="plugin-description">配置账号或 Base Token，连接 SeaTable 表格，并启用 Agent 的表格操作能力。</p>
                 </article>
 
-                <article class="plugin-card" data-plugin-card="atlassian" role="button" tabindex="0" aria-label="打开 Atlassian 插件设置">
+                <article class="plugin-card" data-plugin-card="jira" role="button" tabindex="0" aria-label="打开 JIRA 插件设置">
                   <div class="plugin-card-head">
-                    <span class="plugin-brand-icon atlassian" role="img" aria-label="Atlassian 图标">
-                      <img src="assets/plugin-icons/atlassian.svg" alt="" aria-hidden="true">
+                    <span class="plugin-brand-icon jira" role="img" aria-label="JIRA 图标">
+                      <img src="assets/plugin-icons/jira.svg" alt="" aria-hidden="true">
                     </span>
-                    <div class="plugin-title">Atlassian</div>
-                    <span class="plugin-state" data-plugin-state="atlassian">未启用</span>
+                    <div class="plugin-title">JIRA</div>
+                    <span class="plugin-state" data-plugin-state="jira">未配置</span>
                   </div>
-                  <p class="plugin-description">当前版本暂不提供 Jira 或 Confluence 接口，只保留用户手册与后续接入说明。</p>
+                  <p class="plugin-description">连接项目与任务，让 Agent 查询问题、跟进进度，并协助创建和更新任务。</p>
+                </article>
+
+                <article class="plugin-card" data-plugin-card="confluence" role="button" tabindex="0" aria-label="打开 Confluence - myhexin 插件设置">
+                  <div class="plugin-card-head">
+                    <span class="plugin-brand-icon confluence" role="img" aria-label="Confluence - myhexin 图标">
+                      <img src="assets/plugin-icons/confluence.svg" alt="" aria-hidden="true">
+                    </span>
+                    <div class="plugin-title">Confluence - myhexin</div>
+                    <span class="plugin-state" data-plugin-state="confluence">未配置</span>
+                  </div>
+                  <p class="plugin-description">连接团队知识库，让 Agent 查找文档、整理内容，并协助更新页面与评论。</p>
                 </article>
 
                 <article class="plugin-card" data-plugin-card="foxmail" role="button" tabindex="0" aria-label="打开 Foxmail 插件设置">
@@ -8798,6 +8814,8 @@
         ],
         skillEnabled: true
       },
+      jira: { connected: false, capabilities: { skill: false }, baseUrl: 'https://jira.myhexin.com' },
+      confluence: { connected: false, capabilities: { skill: false }, baseUrl: 'https://cf.myhexin.com' },
       atlassian: { connected: false, capabilities: {} },
       foxmail: { connected: false, capabilities: { send: false } }
     };
@@ -9592,6 +9610,8 @@
         name: 'SeaTable',
         manualUrl: 'https://cloud.seafile.com/wiki/publish/seatable-user-manual/boIy/'
       },
+      jira: { name: 'JIRA', manualUrl: 'https://jira.myhexin.com/', skillName: 'JIRA', description: '查询项目与问题、创建和更新任务、管理评论与工作进度。' },
+      confluence: { name: 'Confluence - myhexin', manualUrl: 'https://cf.myhexin.com/spaces/IFINDDEV/pages/1615027510/confluence-access', skillName: 'Confluence', description: '搜索和阅读文档、创建和更新页面、管理评论、标签与附件。' },
       atlassian: {
         name: 'Atlassian',
         manualUrl: 'https://support.atlassian.com/'
@@ -9606,6 +9626,8 @@
       const icons = {
         vanish: '<img src="assets/plugin-icons/vanish.png" alt="" aria-hidden="true">',
         seatable: '<img src="assets/plugin-icons/seatable.png" alt="" aria-hidden="true">',
+        jira: '<img src="assets/plugin-icons/jira.svg" alt="" aria-hidden="true">',
+        confluence: '<img src="assets/plugin-icons/confluence.svg" alt="" aria-hidden="true">',
         atlassian: '<img src="assets/plugin-icons/atlassian.svg" alt="" aria-hidden="true">',
         foxmail: '<img src="assets/plugin-icons/foxmail-wordmark.png" alt="" aria-hidden="true">'
       };
@@ -10496,8 +10518,19 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     }, true);
     pluginConfigPane.addEventListener('click', event => {
+      const tokenVisibility = event.target.closest('[data-hexin-show]');
+      if (tokenVisibility) {
+        const input = document.getElementById('hexinPatToken');
+        if (!input) return;
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        tokenVisibility.setAttribute('aria-pressed', String(visible));
+        tokenVisibility.setAttribute('aria-label', visible ? '隐藏 Token' : '显示 Token');
+        return;
+      }
       if (activePluginId === 'vanish') handleVanishAction(event);
       if (activePluginId === 'seatable') handleSeatableClick(event);
+      if (['jira', 'confluence'].includes(activePluginId)) handleHexinSaveClick(event);
     });
     pluginConfigPane.addEventListener('submit', event => {
       if (activePluginId !== 'seatable') return;
@@ -10506,6 +10539,11 @@
       if (event.target.id === 'stApiForm') configureSeatableApi();
     });
     pluginConfigPane.addEventListener('dblclick', event => {
+      if (['jira', 'confluence'].includes(activePluginId) && event.target.closest('[data-hexin-save]')) {
+        event.preventDefault();
+        finishHexinConfiguration(activePluginId);
+        return;
+      }
       if (activePluginId === 'seatable' && event.target.closest('#stAccountSubmit')) {
         event.preventDefault(); finishSeatableAccountConfiguration(); return;
       }
@@ -10994,7 +11032,71 @@
       }, 650);
     }
 
+    let hexinSaveClickTimer = null;
+
+    function renderHexinSettings(pluginId) {
+      const state = pluginState[pluginId];
+      const plugin = pluginCatalog[pluginId];
+      return `<div class="st-settings">
+        <section aria-labelledby="hexinConnectionTitle">
+          <div class="st-section-title"><h3 id="hexinConnectionTitle">账号配置</h3><span class="st-state ${state.connected ? 'configured' : ''}">${state.connected ? '已配置' : '未配置'}</span></div>
+          ${state.connected ? `<div class="st-account-configured"><div class="st-account-identity">${seatableIcon('shield')}<div><strong>个人访问令牌</strong><small>已配置</small></div></div><div class="st-actions"><button class="plugin-button st-quiet" type="button" data-hexin-disconnect>移除配置</button></div></div>` : `<form id="hexinConnectionForm" class="st-account-form" data-hexin-form="${pluginId}">
+            <label class="st-field" for="hexinPatToken"><span>个人访问令牌（PAT）</span></label>
+            <div class="hexin-token-row">
+              <div class="st-input-shell"><input class="plugin-input" id="hexinPatToken" name="token" type="password" placeholder="输入个人访问令牌" required autocomplete="off" spellcheck="false"><button class="st-eye" type="button" data-hexin-show aria-label="显示 Token" aria-controls="hexinPatToken" aria-pressed="false">${seatableIcon('eye')}</button></div>
+              <button class="plugin-button primary" type="submit" data-hexin-save>保存配置</button>
+            </div>
+          </form>`}
+          <div class="plugin-inline-status" id="hexinConfigStatus" role="status" aria-live="polite"></div>
+        </section>
+        <section class="st-skill" aria-labelledby="hexinSkillTitle"><div><div class="st-token-heading"><h3 id="hexinSkillTitle">${plugin.skillName} Skill</h3><span class="st-state ${state.connected ? 'configured' : ''}">${state.connected ? '已安装' : '未安装'}</span></div><p class="st-copy">${plugin.description}</p></div><label class="plugin-switch"><input type="checkbox" data-hexin-skill ${state.capabilities.skill ? 'checked' : ''} ${state.connected ? '' : 'disabled'} role="switch" aria-label="启用 ${plugin.skillName} Skill"><span aria-hidden="true"></span></label></section>
+      </div>`;
+    }
+
+    function finishHexinConfiguration(pluginId) {
+      clearTimeout(hexinSaveClickTimer); hexinSaveClickTimer = null;
+      const state = pluginState[pluginId];
+      const input = document.querySelector('[data-hexin-form] input[name="token"]');
+      if (input) input.value = '';
+      // Prototype success state: keep metadata only and never retain or transmit the PAT.
+      state.connected = true;
+      state.capabilities.skill = true;
+      pluginConfigPane.innerHTML = renderHexinSettings(pluginId);
+      setPluginInlineStatus('hexinConfigStatus', `配置保存成功，${pluginCatalog[pluginId].skillName} Skill 已自动安装。`, 'success');
+      updatePluginCards();
+      document.querySelector('[data-hexin-skill]')?.focus({ preventScroll: true });
+    }
+
+    function configureHexinPlugin(form) {
+      const pluginId = form.dataset.hexinForm;
+      if (!['jira', 'confluence'].includes(pluginId) || !form.reportValidity()) return;
+      const token = form.elements.namedItem('token');
+      if (!token.value.trim()) {
+        setPluginInlineStatus('hexinConfigStatus', '请填写个人访问令牌。', 'error');
+        return;
+      }
+      finishHexinConfiguration(pluginId);
+    }
+
+    function handleHexinSaveClick(event) {
+      const button = event.target.closest('[data-hexin-save]');
+      if (!button || !['jira', 'confluence'].includes(activePluginId) || event.detail === 0) return;
+      event.preventDefault();
+      clearTimeout(hexinSaveClickTimer); hexinSaveClickTimer = null;
+      const form = button.closest('[data-hexin-form]');
+      const pluginId = form.dataset.hexinForm;
+      if (event.detail >= 2) {
+        finishHexinConfiguration(pluginId);
+      } else {
+        hexinSaveClickTimer = setTimeout(() => {
+          hexinSaveClickTimer = null;
+          if (activePluginId === pluginId && form.isConnected) configureHexinPlugin(form);
+        }, 300);
+      }
+    }
+
     function renderPluginConfig(pluginId) {
+      if (['jira', 'confluence'].includes(pluginId)) return renderHexinSettings(pluginId);
       if (pluginId === 'vanish') return renderVanishMcp();
       if (pluginId === 'seatable') return renderSeatableSettings();
       if (pluginId === 'foxmail') {
@@ -11005,6 +11107,7 @@
     }
 
     function openPluginDetail(pluginId) {
+      clearTimeout(hexinSaveClickTimer); hexinSaveClickTimer = null;
       const plugin = pluginCatalog[pluginId];
       if (!plugin) return;
       if (activePluginId === 'seatable') resetSeatableDrafts();
@@ -11014,7 +11117,7 @@
       pluginDetailOverlay.dataset.plugin = pluginId;
       pluginDrawerReturnFocus = document.activeElement;
       pluginDetailTitle.textContent = plugin.name;
-      pluginDetailClose.setAttribute('aria-label', ['vanish', 'seatable'].includes(pluginId) ? `关闭 ${plugin.name} 弹窗` : '关闭插件详情');
+      pluginDetailClose.setAttribute('aria-label', ['vanish', 'seatable', 'jira', 'confluence'].includes(pluginId) ? `关闭 ${plugin.name} 弹窗` : '关闭插件详情');
       pluginDetailIcon.className = `plugin-brand-icon ${pluginId}`;
       pluginDetailIcon.innerHTML = pluginBrandIconMarkup(pluginId);
       pluginManualLink.href = plugin.manualUrl;
@@ -11030,9 +11133,11 @@
     }
 
     function closePluginDetail() {
+      clearTimeout(hexinSaveClickTimer); hexinSaveClickTimer = null;
       clearTimeout(vanishAgentClickTimer); vanishAgentClickTimer = null;
       if (activePluginId === 'vanish') vanishMcpDraft = document.getElementById('vanishPluginConfig')?.value ?? vanishMcpDraft;
       if (activePluginId === 'seatable') { resetSeatableDrafts(); pluginConfigPane.innerHTML = ''; }
+      if (['jira', 'confluence'].includes(activePluginId)) pluginConfigPane.innerHTML = '';
       pluginDetailOverlay.classList.remove('open');
       pluginDetailOverlay.setAttribute('aria-hidden', 'true');
       if (pluginDrawerReturnFocus?.isConnected) pluginDrawerReturnFocus.focus();
@@ -11057,7 +11162,7 @@
         if (!badge) return;
         const enabled = Object.values(state.capabilities).some(Boolean);
         badge.classList.toggle('ready', enabled);
-        badge.textContent = enabled ? '已启用' : '未启用';
+        badge.textContent = enabled ? '已启用' : ['jira', 'confluence'].includes(pluginId) ? state.connected ? '已配置' : '未配置' : '未启用';
       });
     }
 
@@ -16782,7 +16887,18 @@
     pluginDetailOverlay.addEventListener('click', event => {
       if (event.target === pluginDetailOverlay) closePluginDetail();
     });
+    pluginDetailOverlay.addEventListener('submit', event => {
+      if (!event.target.matches('[data-hexin-form]')) return;
+      event.preventDefault();
+      configureHexinPlugin(event.target);
+    });
     pluginDetailOverlay.addEventListener('change', event => {
+      if (event.target.matches('[data-hexin-skill]') && ['jira', 'confluence'].includes(activePluginId)) {
+        pluginState[activePluginId].capabilities.skill = pluginState[activePluginId].connected && event.target.checked;
+        updatePluginCards();
+        showToast(`${pluginCatalog[activePluginId].skillName} Skill 已${event.target.checked ? '启用' : '关闭'}`);
+        return;
+      }
       if (event.target.matches('[data-vz-bot-project]')) {
         const agent = vanishAgents.find(item => item.id === event.target.dataset.vzBotProject && !item.deletedAt);
         if (!agent || !agent.botId) return;
@@ -16814,6 +16930,15 @@
       showToast(`${title}已${toggle.checked ? '打开' : '关闭'}`);
     });
     pluginDetailOverlay.addEventListener('click', event => {
+      if (event.target.closest('[data-hexin-disconnect]') && ['jira', 'confluence'].includes(activePluginId)) {
+        const state = pluginState[activePluginId];
+        state.connected = false; state.capabilities.skill = false;
+        pluginConfigPane.innerHTML = renderHexinSettings(activePluginId);
+        updatePluginCards();
+        document.querySelector('[data-hexin-form] input')?.focus({ preventScroll: true });
+        showToast('已移除配置并关闭 Skill');
+        return;
+      }
       if (event.target.closest('[data-foxmail-save]')) {
         const email = document.getElementById('foxmailSenderInput')?.value.trim() || '';
         const server = document.getElementById('foxmailSmtpInput')?.value.trim() || '';
@@ -19196,8 +19321,10 @@
       } else { openSettings(); setSettingsTab('plugins'); openPluginDetail('vanish'); }
     } else if (!sharedSnapshotMode && vanishPreviewParams.get('plugin') === 'vanish') {
       openSettings(); setSettingsTab('plugins'); openPluginDetail('vanish');
-    } else if (!sharedSnapshotMode && vanishPreviewParams.get('plugin') === 'seatable') {
-      openSettings(); setSettingsTab('plugins'); openPluginDetail('seatable');
+    } else if (!sharedSnapshotMode && ['seatable', 'jira', 'confluence'].includes(vanishPreviewParams.get('plugin'))) {
+      openSettings(); setSettingsTab('plugins'); openPluginDetail(vanishPreviewParams.get('plugin'));
+    } else if (!sharedSnapshotMode && vanishPreviewParams.get('settings') === 'plugins') {
+      openSettings(); setSettingsTab('plugins');
     }
   </script>
 </body>
