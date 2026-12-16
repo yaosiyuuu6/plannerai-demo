@@ -6529,6 +6529,29 @@
     .project-vz-token-form .vz-dialog-status { min-height: 18px; margin: 6px 0; }
     .project-vz-token-form .project-primary { width: 100%; justify-content: center; min-height: 36px; }
     .project-vz-refresh { margin: 14px auto 0; font-size: 12px; }
+    .vz-access { padding: 20px 0 10px; border-top: 1px solid #eee; font-size: 14px; color: #262626; }
+    .vz-access-head, .vz-scenes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .vz-access-head { justify-content: space-between; gap: 8px; }
+    .vz-scenes { background: #f5f5f5; border-radius: 8px; padding: 3px; gap: 2px; }
+    .vz-scenes label { position: relative; }
+    .vz-scenes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .vz-scenes span { display: block; padding: 6px 12px; font-size: 13px; border-radius: 6px; color: #595959; }
+    .vz-scenes input:checked + span { color: #111; background: white; box-shadow: 0 1px 4px #0002; font-weight: 500; }
+    .vz-scenes input:focus-visible + span { outline: 2px solid #1677ff; }
+    .vz-access small { font-size: 12px; color: #737373; line-height: 1.6; }
+    .vz-access table { width: 100%; margin-top: 12px; border: 1px solid #eee; border-radius: 10px; border-spacing: 0; overflow: hidden; font-size: 13px; }
+    .vz-access :is(th,td) { padding: 9px 12px; text-align: left; }
+    .vz-access th { background: #f8f9fa; color: #595959; font-weight: 500; }
+    .vz-access td { border-top: 1px solid #f0f0f0; }
+    .vz-access :is(th,td):nth-child(n+2) { width: 18%; text-align: center; white-space: nowrap; }
+    .vz-access tr:hover td { background: #fafbfc; }
+    .vz-access label, .vz-access input { cursor: pointer; }
+    .vz-access tr.is-inactive td { background: #fafafa; color: #999; }
+    .vz-access .is-inactive .vz-level { color: #999; background: #eee; }
+    .vz-access .is-inactive :is(input,label) { cursor: not-allowed; }
+    .vz-access input[type=checkbox] { width: 16px; height: 16px; vertical-align: middle; margin: 0; accent-color: #1677ff; }
+    .vz-level { display: inline-block; min-width: 42px; line-height: 21px; font-size: 12px; border-radius: 5px; background: #eef5ff; color: #175db2; }
+    .vz-level.write { background: #fff4e5; color: #a34b00; }
     .project-vz-connections { list-style: none; margin: 0; padding: 0; }
     .project-vz-connections .vz-im-project-profile { grid-template-columns: minmax(0, 1fr) 44px 60px 100px; }
     .project-vz-connections button:focus-visible { outline: 2px solid #91caff; outline-offset: 2px; }
@@ -10014,6 +10037,7 @@
       captureVanishDraft();
       const agentId = vanishAgents.find(agent => agent.botId === botId)?.id;
       vanishAgents.filter(agent => agent.botId === botId).forEach(agent => {
+        if (agent.vanishProjectId) clearProjectVanishAccess(agent.vanishProjectId, botId);
         const binding = { botId: '', botName: '', visibility: '' };
         Object.assign(agent, binding);
         if (vanishEditorDraft?.id === agent.id) Object.assign(vanishEditorDraft, binding);
@@ -11156,11 +11180,16 @@
       }
     }
 
+    function isPluginEnabled(pluginId) {
+      return Object.values(pluginState[pluginId]?.capabilities || {}).some(Boolean);
+    }
+
     function updatePluginCards() {
+      if (document.querySelector('#projectVanishPanel:not([hidden]) .vz-access')) renderProjectVanish();
       Object.entries(pluginState).forEach(([pluginId, state]) => {
         const badge = document.querySelector(`[data-plugin-state="${pluginId}"]`);
         if (!badge) return;
-        const enabled = Object.values(state.capabilities).some(Boolean);
+        const enabled = isPluginEnabled(pluginId);
         badge.classList.toggle('ready', enabled);
         badge.textContent = enabled ? '已启用' : ['jira', 'confluence'].includes(pluginId) ? state.connected ? '已配置' : '未配置' : '未启用';
       });
@@ -15515,6 +15544,49 @@
       }, 10 * 60 * 1000);
     }
 
+    const projectVanishAbilities = [
+      ['knowledge', '规划文档、知识库、表、人工问答', '读'],
+      ['database', '数据库', '读'],
+      ['web', '联网工具', '读'],
+      ['schedule', '定时任务', '读写'],
+      ['assets', '项目资产管理', '读写'],
+      ['seatable', 'SeaTable', '读写'],
+      ['jira', 'Jira', '读写'],
+      ['confluence', 'Confluence', '读写']
+    ];
+
+    function projectVanishAccessKey(projectId, botId) {
+      return 'plannerai-vz-access-v1:' + JSON.stringify([projectId, botId]);
+    }
+
+    function clearProjectVanishAccess(projectId, botId) {
+      try { localStorage.removeItem(projectVanishAccessKey(projectId, botId)); }
+      catch { showToast('无法清除本地授权设置'); }
+    }
+
+    function renderProjectVanishAccess(binding, index) {
+      const key = projectVanishAccessKey(binding.vanishProjectId, binding.botId);
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+      const mode = ['self', 'service', 'custom'].includes(saved?.mode) ? saved.mode : 'self';
+      const inactive = new Set(['seatable', 'jira', 'confluence'].filter(id => !isPluginEnabled(id)));
+      const selected = mode === 'self' ? projectVanishAbilities.map(([id]) => id)
+        : mode === 'service' ? ['knowledge', 'database', 'web'] : Array.isArray(saved.ids) ? saved.ids : [];
+      return `<div class="vz-access" data-access-bot="${escapeHtml(binding.botId)}">
+        <div class="vz-access-head">
+          <div class="vz-scenes" role="radiogroup" aria-label="使用场景">
+          ${[['self','自己使用'], ['service','对外服务'], ['custom','自定义']].map(([id, title]) =>
+            `<label><input type="radio" name="vz-scene-${index}" value="${id}" ${mode === id ? 'checked' : ''}><span>${title}</span></label>`).join('')}
+          </div>
+          <small>已选 ${projectVanishAbilities.filter(([id]) => !inactive.has(id) && selected.includes(id)).length} / ${projectVanishAbilities.length}</small>
+        </div>
+        <table aria-label="能力授权"><thead><tr><th>能力</th><th>权限</th><th>选择</th></tr></thead>
+        <tbody>${projectVanishAbilities.map(([id, title, level]) =>
+          `<tr${inactive.has(id) ? ' class="is-inactive" title="请先在「设置 → 插件」中启用"' : ''}><td><label for="vz-${index}-${id}">${title}</label></td><td><span class="vz-level ${level === '读写' ? 'write' : ''}">${level}</span></td>
+          <td><input id="vz-${index}-${id}" type="checkbox" value="${id}" ${inactive.has(id) ? 'disabled' : selected.includes(id) ? 'checked' : ''}></td></tr>`).join('')}</tbody></table>
+      </div>`;
+    }
+
     function renderProjectVanish() {
       const panel = document.getElementById('projectVanishPanel');
       const project = projects.find(item => item.id === currentProjectDetailId);
@@ -15522,7 +15594,7 @@
       const bindings = projectVanishBindings(project.id);
       if (bindings.length) {
         resetProjectVanishAuth();
-        panel.innerHTML = `<ul class="vz-im-list project-vz-connections" aria-label="本项目已连接的智员">${bindings.map(binding => renderVanishConnectionRow(binding, true)).join('')}</ul>`;
+        panel.innerHTML = `<ul class="vz-im-list project-vz-connections" aria-label="本项目已连接的智员">${bindings.map((binding, index) => renderVanishConnectionRow(binding, true) + `<li>${renderProjectVanishAccess(binding, index)}</li>`).join('')}</ul>`;
         return;
       }
       if (projectVanishAuth?.projectId !== project.id) resetProjectVanishAuth(project.id);
@@ -15557,6 +15629,7 @@
         vanishImProfiles.delete(botId);
         refreshVanishImSection(); syncVanishImCapability(); updatePluginCards();
         showToast('Vanish 智员已断开');
+        clearProjectVanishAccess(binding.vanishProjectId, botId);
       } else disconnectVanishBot(botId);
       renderProjectVanish();
       document.querySelector('#projectVanishPanel [data-project-vz-auth="qr"]')?.focus();
@@ -18574,6 +18647,7 @@
         vanishImProfileRequests.set(binding.botId, (vanishImProfileRequests.get(binding.botId) || 0) + 1);
         vanishImProfiles.delete(binding.botId);
       });
+      projectVanishBindings(project.id).forEach(binding => clearProjectVanishAccess(project.id, binding.botId));
       projectVanishConnections = projectVanishConnections.filter(binding => binding.vanishProjectId !== project.id);
       vanishAgents.filter(agent => agent.vanishProjectId === project.id).forEach(agent => Object.assign(agent, { botId: '', botName: '', visibility: '', vanishProjectId: '' }));
       saveProjectVanishConnections(); saveVanishAgentState(); refreshVanishImSection();
@@ -18601,6 +18675,22 @@
     }));
     const projectVanishPanel = document.getElementById('projectVanishPanel');
     projectVanishPanel.addEventListener('error', handleVanishAvatarError, true);
+    projectVanishPanel.addEventListener('change', event => {
+      const input = event.target;
+      const section = input.closest('[data-access-bot]');
+      if (!section || !input.matches('input')) return;
+      const botId = section.dataset.accessBot;
+      const index = projectVanishBindings(currentProjectDetailId).findIndex(item => item.botId === botId);
+      if (index < 0) return;
+      const mode = input.type === 'radio' ? input.value : 'custom';
+      const ids = Array.from(section.querySelectorAll('input[type=checkbox]:checked'), box => box.value);
+      try {
+        localStorage.setItem(projectVanishAccessKey(currentProjectDetailId, botId), JSON.stringify({ mode, ids }));
+      } catch { showToast('权限保存失败，请重试'); }
+      const selector = `input[type="${input.type}"][value="${input.value}"]`;
+      renderProjectVanish();
+      projectVanishPanel.querySelectorAll('.vz-access')[index]?.querySelector(selector)?.focus({ preventScroll: true });
+    });
     projectVanishPanel.addEventListener('click', event => {
       const retry = event.target.closest('[data-vz-action="im-profile-retry"]');
       if (retry) {
