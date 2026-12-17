@@ -15546,8 +15546,8 @@
       ['database', '数据库', '读'],
       ['web', '联网工具', '读'],
       ['conversationSearch', '跨对话查询', '读'],
+      ['assets', '项目资产管理', '写'],
       ['schedule', '定时任务', '读写'],
-      ['assets', '项目资产管理', '读写'],
       ['seatable', 'SeaTable', '读写'],
       ['jira', 'Jira', '读写'],
       ['confluence', 'Confluence', '读写']
@@ -15580,7 +15580,7 @@
         </div>
         <table aria-label="能力授权"><thead><tr><th>能力</th><th>权限</th><th>选择</th></tr></thead>
         <tbody>${projectVanishAbilities.map(([id, title, level]) =>
-          `<tr${inactive.has(id) ? ' class="is-inactive" title="请先在「设置 → 插件」中启用"' : ''}><td><label for="vz-${index}-${id}">${title}</label></td><td><span class="vz-level ${level === '读写' ? 'write' : ''}">${level}</span></td>
+          `<tr${inactive.has(id) ? ' class="is-inactive" title="请先在「设置 → 插件」中启用"' : ''}><td><label for="vz-${index}-${id}">${title}${id === 'assets' ? '<small>（始终可读，仅控制写入）</small>' : ''}</label></td><td><span class="vz-level ${level.includes('写') ? 'write' : ''}">${level}</span></td>
           <td><input id="vz-${index}-${id}" type="checkbox" value="${id}" ${inactive.has(id) ? 'disabled' : selected.includes(id) ? 'checked' : ''}></td></tr>`).join('')}</tbody></table>
       </div>`;
     }
