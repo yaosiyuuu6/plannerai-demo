@@ -6512,9 +6512,6 @@
       border-radius: 12px;
       background: #fff;
     }
-    .project-vz-auth-heading { margin-bottom: 22px; }
-    .project-vz-auth-heading h2 { margin: 0 0 6px; color: #262626; font-size: 16px; font-weight: 600; line-height: 1.5; }
-    .project-vz-auth-heading p { margin: 0; color: #8c8c8c; font-size: 12px; line-height: 1.6; }
     .project-vz-authorization .vz-auth-tabs { display: flex; width: 100%; margin: 0; padding: 3px; gap: 3px; border: 0; border-radius: 7px; background: #f5f5f5; }
     .project-vz-authorization .vz-auth-tab { flex: 1; min-width: 0; min-height: 32px; padding: 4px 10px; border-radius: 5px; font-size: 13px; line-height: 20px; cursor: pointer; }
     .project-vz-authorization .vz-auth-tab[aria-selected="true"] { border-color: #e7e7e7; box-shadow: 0 1px 3px #0000000a; font-weight: 500; }
@@ -15592,15 +15589,16 @@
       const project = projects.find(item => item.id === currentProjectDetailId);
       if (!project) { panel.replaceChildren(); return; }
       const bindings = projectVanishBindings(project.id);
+      const panelHeading = '<div class="project-panel-heading"><div><h2>智员</h2><p>智员会遵循本项目的指令，并可在授权范围内调用项目资产。</p></div></div>';
       if (bindings.length) {
         resetProjectVanishAuth();
-        panel.innerHTML = `<ul class="vz-im-list project-vz-connections" aria-label="本项目已连接的智员">${bindings.map((binding, index) => renderVanishConnectionRow(binding, true) + `<li>${renderProjectVanishAccess(binding, index)}</li>`).join('')}</ul>`;
+        panel.innerHTML = `${panelHeading}<ul class="vz-im-list project-vz-connections" aria-label="本项目已连接的智员">${bindings.map((binding, index) => renderVanishConnectionRow(binding, true) + `<li>${renderProjectVanishAccess(binding, index)}</li>`).join('')}</ul>`;
         return;
       }
       if (projectVanishAuth?.projectId !== project.id) resetProjectVanishAuth(project.id);
       const auth = projectVanishAuth;
       if (Date.now() >= auth.expiresAt) auth.stage = 'expired';
-      panel.innerHTML = `<div class="project-vz-authorization"><header class="project-vz-auth-heading"><h2>连接 Vanish 智员</h2><p>连接后，可在 Vanish 中使用当前项目的资料</p></header><div class="vz-auth-tabs" role="tablist" aria-label="智员连接方式"><button class="vz-auth-tab" id="projectVanishQrTab" type="button" role="tab" data-project-vz-auth="qr" aria-controls="projectVanishAuthContent" aria-selected="${auth.method === 'qr'}" tabindex="${auth.method === 'qr' ? 0 : -1}">扫码授权</button><button class="vz-auth-tab" id="projectVanishTokenTab" type="button" role="tab" data-project-vz-auth="token" aria-controls="projectVanishAuthContent" aria-selected="${auth.method === 'token'}" tabindex="${auth.method === 'token' ? 0 : -1}">粘贴 Token</button></div><div id="projectVanishAuthContent" role="tabpanel" aria-labelledby="${auth.method === 'qr' ? 'projectVanishQrTab' : 'projectVanishTokenTab'}">${auth.method === 'qr' ? `<div class="vz-qr-panel"><div class="vz-qr ${auth.stage === 'expired' ? 'expired' : ''}" data-project-vz-qr>${vzIcon('qr')}</div><p>${auth.stage === 'expired' ? '二维码已过期' : '使用 Vanish 扫码授权'}</p>${auth.stage === 'expired' ? '<button class="project-secondary project-vz-refresh" type="button" data-project-vz-refresh>重新生成二维码</button>' : '<span class="project-vz-qr-note">二维码有效期 10 分钟</span>'}</div>` : '<form class="project-vz-token-form" id="projectVanishTokenForm"><label class="vz-field" for="projectVanishToken"><span>connectionToken</span><input class="vz-input" id="projectVanishToken" type="password" placeholder="粘贴智员连接令牌" autocomplete="off" required minlength="8"></label><p class="vz-dialog-status" id="projectVanishTokenStatus" role="status" aria-live="polite"></p><button class="project-primary" id="projectVanishTokenConnect" type="submit" disabled>连接</button></form>'}</div></div>`;
+      panel.innerHTML = `${panelHeading}<div class="project-vz-authorization"><div class="vz-auth-tabs" role="tablist" aria-label="智员连接方式"><button class="vz-auth-tab" id="projectVanishQrTab" type="button" role="tab" data-project-vz-auth="qr" aria-controls="projectVanishAuthContent" aria-selected="${auth.method === 'qr'}" tabindex="${auth.method === 'qr' ? 0 : -1}">扫码授权</button><button class="vz-auth-tab" id="projectVanishTokenTab" type="button" role="tab" data-project-vz-auth="token" aria-controls="projectVanishAuthContent" aria-selected="${auth.method === 'token'}" tabindex="${auth.method === 'token' ? 0 : -1}">粘贴 Token</button></div><div id="projectVanishAuthContent" role="tabpanel" aria-labelledby="${auth.method === 'qr' ? 'projectVanishQrTab' : 'projectVanishTokenTab'}">${auth.method === 'qr' ? `<div class="vz-qr-panel"><div class="vz-qr ${auth.stage === 'expired' ? 'expired' : ''}" data-project-vz-qr>${vzIcon('qr')}</div><p>${auth.stage === 'expired' ? '二维码已过期' : '使用 Vanish 扫码授权'}</p>${auth.stage === 'expired' ? '<button class="project-secondary project-vz-refresh" type="button" data-project-vz-refresh>重新生成二维码</button>' : '<span class="project-vz-qr-note">二维码有效期 10 分钟</span>'}</div>` : '<form class="project-vz-token-form" id="projectVanishTokenForm"><label class="vz-field" for="projectVanishToken"><span>connectionToken</span><input class="vz-input" id="projectVanishToken" type="password" placeholder="粘贴智员连接令牌" autocomplete="off" required minlength="8"></label><p class="vz-dialog-status" id="projectVanishTokenStatus" role="status" aria-live="polite"></p><button class="project-primary" id="projectVanishTokenConnect" type="submit" disabled>连接</button></form>'}</div></div>`;
     }
 
     function completeProjectVanishConnection(projectId) {
